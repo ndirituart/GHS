@@ -264,22 +264,55 @@
     }
 
     .about-hero {
-        text-align: center;
-        padding: 4rem 2rem;
-        background: linear-gradient(to right, var(--medium-gray), var(--white));
+    text-align: center;
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, #2a4a6b 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: -0.02em;
+    }
+
+    .about-hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        /* background: var(--primary-orange); */
+        border-radius: 50%;
+        opacity: 0.15;
+        filter: blur(60px);
     }
 
     .about-hero h1 {
-        font-size: 3rem;
-        color: var(--dark-blue);
-        margin-bottom: 0.5rem;
+        font-size: 3.5rem;
+        color: var(--white);
+        margin-bottom: 0.75rem;
+        position: relative;
+        z-index: 1;
     }
 
     .about-hero p {
         font-size: 1.25rem;
-        color: #555;
+        color: #d1d9e6;
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
     }
 
+    /* Accent underline under the heading */
+    .about-hero h1::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: var(--primary-orange);
+        margin: 1rem auto 0;
+        border-radius: 2px;
+    }
     .about-values {
         max-width: 1200px;
         margin: 0 auto;
@@ -294,17 +327,23 @@
     }
 
     .mission-card, .vision-card {
-        background: var(--white);
-        padding: 2rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        width: 45%;
-        text-align: center;
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    width: 45%;
+    text-align: center;
+    border-top: 5px solid var(--primary-orange);
+    transition: transform 0.3s, box-shadow 0.3s;
     }
 
-    .mission-card h2, .vision-card h2 {
-        color: var(--dark-blue);
-        margin-bottom: 1rem;
+    .mission-card:hover, .vision-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .vision-card {
+        border-top-color: var(--dark-blue);
     }
 
     .values-heading {
@@ -315,20 +354,21 @@
     }
 
     .value-item {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;                    /* was 1rem — too cramped */
+    margin-bottom: 0;             /* remove, use padding instead */
+    padding: 4rem 2rem;
+    border-radius: 16px;
     }
 
-    .value-item.left-aligned {
-        flex-direction: row;
-        text-align: left;
+    /* Alternate background bands */
+    .value-item:nth-child(odd) {
+        background: var(--white);
     }
 
-    .value-item.right-aligned {
-        flex-direction: row-reverse;
-        text-align: right;
+    .value-item:nth-child(even) {
+        background: linear-gradient(to right, var(--medium-gray), #f0f7ff);
     }
 
     .value-item:nth-child(even) .value-text {
@@ -344,9 +384,36 @@
     }
 
     .value-text h3 {
-        color: var(--primary-blue);
-        font-size: 1.8rem;
-        margin-bottom: 1rem;
+    color: var(--dark-blue);          /* or */
+    /* color: var(--primary-orange); */
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+    }
+
+    .value-text h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--primary-orange);
+        border-radius: 2px;
+    }
+
+    .value-item.right-aligned .value-text h3::after {
+        left: auto;
+        right: 0;   /* Align underline to the right for right-aligned text */
+    }
+
+    @media (max-width: 768px) {
+        .value-text h3::after {
+            left: 50% !important;
+            right: auto !important;
+            transform: translateX(-50%);
+        }
     }
 
     .value-image {

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gear Health System - Healthcare Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+   
+</head>
+<body>
+
+    <div class="alert-bar">
+        <p>Live better, everyday</p>
+        <div class="top-links">
+            <a href="#">Need Help?</a>
+            <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+                <li><a href="Locations.html">Locations & Directions</a></li>
+                <li><a href="Services.html">Departments & Services</a></li>
+                <li><a href="Appointment.html">Request an Appointment</a></li>
+                <li><a href="HealthNews.html">News & Health Library</a></li>
+                <li><a href="ContactUs.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="products-hero">
+        <h1>Our Healthcare Products</h1>
+        <p>Supplements, wellness essentials, devices and skincare — carefully selected for you and your family.</p>
+    </section>
+
+    <!-- Category Filter Tabs -->
+    <div class="category-tabs" id="categoryTabs">
+        <button class="active" data-filter="all">All Products</button>
+        <button data-filter="wellness">Wellness</button>
+        <button data-filter="devices">Devices</button>
+        <button data-filter="skincare">Skincare</button>
+        <button data-filter="supplements">Supplements</button>
+    </div>
+
+    <!-- Products Container -->
+    <div class="products-container" id="productsContainer">
+        <!-- Product cards injected by JS below -->
+    </div>
+
+    <footer class="footer">
+        <div class="footer-section">
+            <h4>ABOUT GEAR HEALTH SYSTEMS.</h4>
+            <p>Gear Health Systems is Disrupting Access Barriers to Quality Healthcare in Africa.</p>
+            <a href="/ContactUs.html" class="contact-button">Contact Us</a>
+        </div>
+        <div class="footer-section">
+            <h4>REACH OUT</h4>
+            <div class="contact-info">
+                <div>
+                    <span class="icon"><i class="fas fa-phone"></i></span>
+                    <span>+254 (0)713 152 100</span>
+                </div>
+                <div>
+                    <span class="icon"><i class="fas fa-envelope"></i></span>
+                    <span>info@gearhealthsystem.com</span>
+                </div>
+            </div>
+            <div class="social-icons">
+                <a href="https://x.com/GearHealthSys" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://ke.linkedin.com/company/gear-health" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/gearhealthsys/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/GearHealthSys#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.youtube.com/channel/UCQjUg2zZ-jx1KfQMcDkmr7w" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h4>NAVIGATE</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="./AboutUs.html">About Us</a></li>
+                <li><a href="./Locations.html">Locations & Directions</a></li>
+                <li><a href="./Services.html">Departments & Services</a></li>
+                <li><a href="./Appointment.html">Request an Appointment</a></li>
+                <li><a href="./HealthNews.html">News & Health Library</a></li>
+                <li><a href="./ContactUs.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // CONFIGURATION
+        // ============================================================
+        const WHATSAPP_NUMBER = "254713152100"; // +254 (0)713 152 100 → drop +, spaces, leading 0
+
+        // ============================================================
+        // PRODUCT DATA — edit this list to add/remove/update products
+        // ============================================================
+        const products = [
+            {
+                category: "Wellness",
+                title: "Vitamin C 1000mg",
+                description: "Immune-boosting vitamin C tablets for daily wellness support.",
+                price: "KSh 850",
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600"
+            },
+            {
+                category: "Wellness",
+                title: "Omega-3 Fish Oil",
+                description: "Heart and brain support with premium omega-3 fatty acids.",
+                price: "KSh 1,200",
+                image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600"
+            },
+            {
+                category: "Devices",
+                title: "Digital Thermometer",
+                description: "Fast, accurate body temperature readings in under 10 seconds.",
+                price: "KSh 1,500",
+                image: "https://images.unsplash.com/photo-1584362917165-526a968579e8?w=600"
+            },
+            {
+                category: "Devices",
+                title: "Blood Pressure Monitor",
+                description: "Automatic upper-arm BP monitor with memory storage.",
+                price: "KSh 4,500",
+                image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600"
+            },
+            {
+                category: "Skincare",
+                title: "Moisturizing Body Lotion",
+                description: "Hydrating lotion for dry and sensitive skin. Dermatologist tested.",
+                price: "KSh 950",
+                image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600"
+            },
+            {
+                category: "Skincare",
+                title: "Sunscreen SPF 50",
+                description: "Broad-spectrum sun protection for everyday use.",
+                price: "KSh 1,100",
+                image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+            },
+            {
+                category: "Supplements",
+                title: "Multivitamin Complex",
+                description: "Complete daily multivitamin with 23 essential nutrients.",
+                price: "KSh 1,400",
+                image: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600"
+            },
+            {
+                category: "Supplements",
+                title: "Calcium + Vitamin D3",
+                description: "Bone health support for adults and seniors.",
+                price: "KSh 1,050",
+                image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600"
+            }
+        ];
+
+        // ============================================================
+        // RENDER LOGIC
+        // ============================================================
+        const container = document.getElementById('productsContainer');
+        const tabs = document.querySelectorAll('#categoryTabs button');
+
+        function buildWhatsAppLink(product) {
+            const message = `Hi Gear Health Systems, I'm interested in buying:%0A%0A*${encodeURIComponent(product.title)}*%0APrice: ${encodeURIComponent(product.price)}%0A%0APlease share purchase details.`;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+        }
+
+        function renderProducts(filter = "all") {
+            container.innerHTML = "";
+
+            // Group products by category
+            const grouped = products.reduce((acc, p) => {
+                if (!acc[p.category]) acc[p.category] = [];
+                acc[p.category].push(p);
+                return acc;
+            }, {});
+
+            const categoriesToRender = filter === "all"
+                ? Object.keys(grouped)
+                : [filter.charAt(0).toUpperCase() + filter.slice(1).toLowerCase()];
+
+            categoriesToRender.forEach(cat => {
+                const items = grouped[cat];
+                if (!items) return;
+
+                // Category heading (only for "All" view)
+                if (filter === "all") {
+                    const heading = document.createElement('h2');
+                    heading.className = 'category-heading';
+                    heading.textContent = cat;
+                    container.appendChild(heading);
+                }
+
+                const grid = document.createElement('div');
+                grid.className = 'products-grid';
+
+                items.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.title}" loading="lazy">
+                        </div>
+                        <div class="product-body">
+                            <h3 class="product-title">${product.title}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <p class="product-price">${product.price}</p>
+                            <a href="${buildWhatsAppLink(product)}" target="_blank" rel="noopener" class="buy-btn">
+                                <i class="fab fa-whatsapp"></i> Buy on WhatsApp
+                            </a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                container.appendChild(grid);
+            });
+        }
+
+        // Tab click handler
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderProducts(tab.dataset.filter);
+            });
+        });
+
+        // Initial render
+        renderProducts('all');
+    </script>
+</body>
+</html>

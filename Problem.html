@@ -27,7 +27,7 @@
           <li><a href ="index.html">Home</a></li>
           <li><a href="AboutUs.html">About Us</a></li>
           <li><a href="Locations.html">Locations & Directions</a></li>
-          <li><a href="Services.html">Departments & Services</a></li>
+          <li><a href="problems.html">Departments & problems</a></li>
           <li><a href="Appointment.html">Request an Appointment</a></li>
           <li><a href="HealthNews.html">News & Health Library</a></li>
           <li><a href="ContactUs.html">Contact Us</a></li>
@@ -35,11 +35,44 @@
       </nav>
     </header>
 
-  <section>
-        <body>
-           Problem Statement
-        </body>
-    </section>
+  <main>
+    <section class="problems-section">
+            <div class="problems-header">
+                <h2>Problem Statement </h2>
+                <p>We've built services that help us achieve our goals.</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-item">
+                    <div class="icon-circle orange">
+                        <img src="Media/Access.jpeg" alt="Access Icon">
+                    </div>
+                    <h3>ACCESS</h3>
+                    <p>Digitally fulfilling medicines and equipment to consumers and hospitals.</p>
+                </div>
+                <div class="problem-item">
+                    <div class="icon-circle maroon">
+                        <img src="Media/Savings.jpeg" alt="Savings Icon">
+                    </div>
+                    <h3>SAVINGS</h3>
+                    <p>Families can save money on medicine and equipment.</p>
+                </div>
+                <div class="problem-item">
+                    <div class="icon-circle blue">
+                        <img src="Media/Quality.png" alt="Quality Icon">
+                    </div>
+                    <h3>QUALITY</h3>
+                    <p>Providing quality products and high measuring standards.</p>
+                </div>
+                <div class="problem-item">
+                    <div class="icon-circle white">
+                        <img src="Media/Sustainability.png" alt="Sustainability Icon">
+                    </div>
+                    <h3>SUSTAINABILITY</h3>
+                    <p>Proper Repair, Recycle and Reuse to save money.</p>
+                </div>
+            </div>
+        </section>
+  </main>
 
 
 <footer class="footer">
@@ -95,7 +128,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="./AboutUs.html">About Us</a></li>
           <li><a href="./Locations.html">Locations & Directions</a></li>
-          <li><a href="./Services.html">Departments & Services</a></li>
+          <li><a href="./problems.html">Departments & problems</a></li>
           <li><a href="./Appointment.html">Request an Appointment</a></li>
           <li><a href="./HealthNews.html">News & Health Library</a></li>
           <li><a href="./ContactUs.html">Contact Us</a></li>
@@ -195,6 +228,92 @@
   .main-nav a:hover::after {
     width: 100%;
   }
+
+/* problems Section */
+    .problems-section {
+        background-color: var(--white);
+        padding: 4rem 2rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .problems-header h2 {
+        font-size: 2.5rem;
+        color: var(--dark-blue);
+        margin-bottom: 0.5rem;
+    }
+
+    .problems-header p {
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 3rem;
+    }
+
+    .problems-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .problem-item {
+        background-color: var(--light-gray);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+  .icon-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden; /* hides the overflowing parts of the image */
+}
+
+
+.icon-circle img {
+    width: 100%;       /*  image fill the container width */
+    height: 100%;      /*  image fill the container height */
+    object-fit: cover; /*  prevent distorting */
+    display: block;    /* removes unwanted spacing */
+}
+    .icon-circle.orange {
+        background-color: var(--orange);
+    }
+    .icon-circle.maroon {
+        background-color: var(--maroon);
+    }
+    .icon-circle.blue {
+        background-color: var(--light-blue);
+    }
+    .icon-circle.white {
+        background-color: var(--white);
+    }
+
+
+    .problem-item h3 {
+        font-size: 1.5rem;
+        color: var(--dark-blue);
+        margin-bottom: 0.5rem;
+    }
+
+    .problem-item p {
+        font-size: 1rem;
+        color: #666;
+    }
+
  /* ====== Footer ====== */
   .footer {
     background-color: var(--dark-blue);
