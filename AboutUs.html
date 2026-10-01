@@ -50,57 +50,66 @@
                 </div>
             </div>
             
-            <h2 class="values-heading">Our Core Values</h2>
+            
+      
+        <h2 class="values-heading">Our Core Values</h2>
+        <div class="card-container">
+        <div class="card">
+          <div class="card-icon-container">
+            <img src="./Media/Partnership.jpeg" alt="To work together"class="card-image" />
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Partnerships</h3>
+            <p class="card-text">
+              We achieve more when we collaborate and work together. </p>
+          </div>
+        </div>
 
-            <div class="value-item left-aligned">
-                <div class="value-text">
-                    <h3>Partnerships</h3>
-                    <p>We achieve more when we collaborate and work together.</p>
-                </div>
-                <div class="value-image">
-                    <img src="./Media/Partnership.jpeg" alt="To work together" />
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-icon-container">
+            <img src= "./Media/Agility.jpeg" alt="To be open-minded, flexible and fast" class="card-image"/>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Agility</h3>
+            <p class="card-text">We challenge the status quo with open minds, focus and speed.</p>
+          </div>
+        </div>
 
-            <div class="value-item right-aligned">
-                <div class="value-image">
-                    <img src="./Media/Agility.jpeg" alt="To be open-minded, flexible and fast" />
-                </div>
-                <div class="value-text">
-                    <h3>Agility</h3>
-                    <p>We challenge the status quo with open minds, focus and speed.</p>
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-icon-container">
+            <img src="./Media/Diversity.jpeg" alt="To embrace people of different ethnicities" class="card-image"
+            />
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Diversity</h3>
+            <p class="card-text"> We embrace people from different backgrounds, cultures, gender, orientation and thinking styles.  </p>
+           
+          </div>
+        </div>
+         <div class="card">
+          <div class="card-icon-container">
+            <img src="./Media/Mutual Respect.jpeg" alt="To treat everyone with dignity" class="card-image"/>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Mutual Respect</h3>
+            <p class="card-text">We value everyone and treat people with dignity and professionalism.</p>
+          </div>
+        </div>
 
-            <div class="value-item left-aligned">
-                <div class="value-text">
-                    <h3>Diversity</h3>
-                    <p>We embrace people from different backgrounds, cultures, gender, orientation and thinking styles.</p>
-                </div>
-                <div class="value-image">
-                    <img src="./Media/Diversity.jpeg" alt="To embrace people of different ethnicities" />
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-icon-container">
+            <img src="./Media/Commitement.jpeg" alt="Committed to quality work" class="card-image"/>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Commitment</h3>
+            <p class="card-text">Superior quality products and services.</p>
+          </div>
+        </div>
+      </div>
 
-            <div class="value-item right-aligned">
-                <div class="value-image">
-                    <img src="./Media/Mutual Respect.jpeg" alt="To treat everyone with dignity" />
-                </div>
-                <div class="value-text">
-                    <h3>Mutual Respect</h3>
-                    <p>We value everyone and treat people with dignity and professionalism.</p>
-                </div>
-            </div>
 
-            <div class="value-item left-aligned">
-                <div class="value-text">
-                    <h3>Commitment</h3>
-                    <p>Superior quality products and services.</p>
-                </div>
-                <div class="value-image">
-                    <img src="./Media/Commitement.jpeg" alt="Committed to quality work" />
-                </div>
-            </div>
+
+          
         </section>
     </main>
 
@@ -111,7 +120,7 @@
           Gear Health Systems is Disrupting Access Barriers to Quality Healthcare
           in Africa.
         </p>
-        <a href="/ContactUs.html" class="contact-button">Contact Us</a>
+        <a href="./ContactUs.html" class="contact-button">Contact Us</a>
       </div>
      <div class="footer-section">
         <h4>REACH OUT</h4>
@@ -346,6 +355,70 @@
         border-top-color: var(--dark-blue);
     }
 
+    /*For the card containers for our core values*/
+  .card-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+    align-items: stretch; /* Ensures all cards have the same height */
+  }
+
+  .card {
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+  }
+
+  .card-icon-container {
+    height: 150px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--medium-gray);
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .card-image {
+    max-width: 80%;
+    max-height: 100%;
+  }
+
+  .card-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .card-title {
+    font-size: 1.5em;
+    color: var(--dark-blue);
+    margin: 0 0 10px;
+  }
+
+  .card-text {
+    font-size: 1em;
+    color: #666;
+    margin: 0 0 20px;
+    flex-grow: 1;
+  }
+
     .values-heading {
         text-align: center;
         font-size: 2.5rem;
@@ -353,61 +426,7 @@
         margin-bottom: 3rem;
     }
 
-    .value-item {
-    display: flex;
-    align-items: center;
-    gap: 3rem;                    /* was 1rem — too cramped */
-    margin-bottom: 0;             /* remove, use padding instead */
-    padding: 4rem 2rem;
-    border-radius: 16px;
-    }
-
-    /* Alternate background bands */
-    .value-item:nth-child(odd) {
-        background: var(--white);
-    }
-
-    .value-item:nth-child(even) {
-        background: linear-gradient(to right, var(--medium-gray), #f0f7ff);
-    }
-
-    .value-item:nth-child(even) .value-text {
-        order: 1;
-    }
-    .value-item:nth-child(even) .value-image {
-        order: 2;
-    }
-
-    .value-text {
-        flex: 1;
-        padding: 1rem;
-    }
-
-    .value-text h3 {
-    color: var(--dark-blue);          /* or */
-    /* color: var(--primary-orange); */
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    position: relative;
-    padding-bottom: 0.75rem;
-    }
-
-    .value-text h3::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 50px;
-        height: 3px;
-        background: var(--primary-orange);
-        border-radius: 2px;
-    }
-
-    .value-item.right-aligned .value-text h3::after {
-        left: auto;
-        right: 0;   /* Align underline to the right for right-aligned text */
-    }
-
+    
     @media (max-width: 768px) {
         .value-text h3::after {
             left: 50% !important;
@@ -416,17 +435,6 @@
         }
     }
 
-    .value-image {
-        flex: 1;
-        max-width: 500px;
-    }
-
-    .value-image img {
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    }
     
     /* ====== Footer (reused from homepage) ====== */
     .footer {
