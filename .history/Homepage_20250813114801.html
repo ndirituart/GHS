@@ -101,15 +101,31 @@
         <div class="footer-section">
             <h4>REACH OUT</h4>
             <div class="contact-info">
-                <div>
-                    <span class="icon"><i class="fas fa-phone"></i></span>
-                    <span>+254 (0)713 152 100</span>
-                </div>
-                <div>
-                    <span class="icon"><i class="fas fa-envelope"></i></span>
-                    <span>info@gearhealthsystem.com</span>
-                </div>
-            </div>
+    <!-- Phone → Dialer -->
+    <div>
+    <a href="tel:+254713152100" class="contact-link">
+        <span class="icon"><i class="fas fa-phone"></i></span>
+        <span>+254 (0)713 152 100</span>
+    </a>
+</div>
+
+    <!-- Email → Mail App -->
+    <div>
+        <a href="mailto:info@gearhealthsystem.com" class="contact-link" aria-label="Email us">
+            <span class="icon"><i class="fas fa-envelope"></i></span>
+            <span>info@gearhealthsystem.com</span>
+        </a>
+    </div>
+
+    <!-- WhatsApp → Chat (opens app or WhatsApp Web) -->
+    <div>
+        <a href="https://wa.me/254712345678?text=Hello%20Gear%20Health%2C%20I%27d%20like%20to%20enquire%20about%20your%20services."
+           class="contact-link" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+            <span class="icon whatsapp-icon"><i class="fab fa-whatsapp"></i></span>
+            <span>Chat on WhatsApp</span>
+        </a>
+    </div>
+</div>
             <div class="social-icons">
                 <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                 <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -485,7 +501,7 @@
         margin-bottom: 15px;
     }
 
-    .contact-info .icon {
+   .contact-info .icon {
         background-color: #555;
         color: var(--white);
         border-radius: 50%;
@@ -496,6 +512,34 @@
         align-items: center;
         margin-right: 15px;
     }
+.contact-info .contact-link {
+    display: flex;           
+    align-items: center;    
+    gap: 12px;              
+    color: #ccc;
+    text-decoration: none;
+}
+
+.contact-info .icon {
+    display: flex;          
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;         
+}
+
+.contact-info div {
+    margin-bottom: 15px;
+}
+
+.contact-info a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ccc;
+    text-decoration: none;
+}
     
     .social-icons a {
         display: inline-block;

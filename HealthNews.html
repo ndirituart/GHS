@@ -8,7 +8,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gear Health System - Health Articles</title>
-
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        />
 
     <div class="alert-bar">
         <p>Live better, everyday</p>
@@ -375,68 +378,81 @@
             </div>
         </section>
     </main>
+
+    <!-- ====== Subscribe / Newsletter Section (standalone CTA) ====== -->
+    <section class="subscribe-section">
+        <div class="subscribe-content">
+            <h2>Never Miss a Health Tip</h2>
+            <p>
+                Join our newsletter to receive GHS offers, wellness updates, and
+                expert health tips delivered straight to your inbox.
+            </p>
+            <a href="https://gearhealthsystem.us14.list-manage.com/subscribe?u=cd9b467c2f649fba8f7be080d&id=76d45def14" class="subscribe-btn">
+                <i class="fas fa-envelope-open-text"></i>
+                Subscribe for Health Tips
+            </a>
+        </div>
+    </section>
         
 
      <footer class="footer">
-      <div class="footer-section">
+    <!-- Column 1: About -->
+    <div class="footer-section">
         <h4>ABOUT GEAR HEALTH SYSTEMS.</h4>
         <p>
-          Gear Health Systems is Disrupting Access Barriers to Quality Healthcare
-          in Africa.
+            Gear Health Systems is Disrupting Access Barriers to Quality Healthcare
+            in Africa.
         </p>
-<a href="./ContactUs.html" class="contact-button">Contact Us</a>
-      </div>
-     <div class="footer-section">
+        <a href="./ContactUs.html" class="contact-button">Contact Us</a>
+    </div>
+
+    <!-- Column 2: Reach Out -->
+    <div class="footer-section">
         <h4>REACH OUT</h4>
         <div class="contact-info">
-          <div>
-            <span class="icon"><i class="fas fa-phone"></i></span>
-            <span>+254 (0)713 152 100</span>
-          </div>
-          <div>
-            <span class="icon"><i class="fas fa-envelope"></i></span>
-            <span>info@gearhealthsystem.com</span>
-          </div>
+            <!-- Phone → Dialer -->
+            <a href="tel:+254713152100" class="contact-link">
+                <span class="icon"><i class="fas fa-phone"></i></span>
+                <span>+254 (0)713 152 100</span>
+            </a>
+
+            <!-- Email → Mail App -->
+            <a href="mailto:info@gearhealthsystem.com" class="contact-link">
+                <span class="icon"><i class="fas fa-envelope"></i></span>
+                <span>info@gearhealthsystem.com</span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/254713152100?text=Hello%20Gear%20Health%2C%20I%27d%20like%20to%20enquire%20about%20your%20services."
+               class="contact-link" target="_blank" rel="noopener">
+                <span class="icon whatsapp-icon"><i class="fab fa-whatsapp"></i></span>
+                <span>Chat on WhatsApp</span>
+            </a>
         </div>
+
         <div class="social-icons">
-          <a href="https://x.com/GearHealthSys" aria-label="Twitter"
-            ><i class="fab fa-twitter"></i
-          ></a>
-          <a
-            href="https://ke.linkedin.com/company/gear-health"
-            aria-label="LinkedIn"
-            ><i class="fab fa-linkedin-in"></i
-          ></a>
-          <a
-            href="https://www.instagram.com/gearhealthsys/"
-            aria-label="Instagram"
-            ><i class="fab fa-instagram"></i
-          ></a>
-          <a
-            href="https://www.facebook.com/GearHealthSys#"
-            aria-label="Facebook"
-            ><i class="fab fa-facebook-f"></i
-          ></a>
-          <a
-            href="https://www.youtube.com/channel/UCQjUg2zZ-jx1KfQMcDkmr7w"
-            aria-label="YouTube"
-            ><i class="fab fa-youtube"></i
-          ></a>
+            <a href="https://x.com/GearHealthSys" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://ke.linkedin.com/company/gear-health" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/gearhealthsys/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/GearHealthSys#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.youtube.com/channel/UCQjUg2zZ-jx1KfQMcDkmr7w" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
-      </div>
-      <div class="footer-section">
+    </div>
+
+    <!-- Column 3: Navigate -->
+    <div class="footer-section">
         <h4>NAVIGATE</h4>
         <ul>
-          <li><a href="./AboutUs.html">About Us</a></li>
-          <li><a href="./Locations.html">Locations & Directions</a></li>
-          <li><a href="./Services.html">Departments & Services</a></li>
-          <li><a href="./Products.html">Our Products</a></li>
-          <li><a href="./Appointment.html">Request an Appointment</a></li>
-          <li><a href="./HealthNews.html">News & Health Library</a></li>
-          <li><a href="./ContactUs.html">Contact Us</a></li>
+            <li><a href="./AboutUs.html">About Us</a></li>
+            <li><a href="./Locations.html">Locations & Directions</a></li>
+            <li><a href="./Services.html">Departments & Services</a></li>
+            <li><a href="./Products.html">Our Products</a></li>
+            <li><a href="./Appointment.html">Request an Appointment</a></li>
+            <li><a href="./HealthNews.html">News & Health Library</a></li>
+            <li><a href="./ContactUs.html">Contact Us</a></li>
         </ul>
-      </div>
-    </footer>
+    </div>
+</footer>
 </body>
 </html>
 
@@ -637,6 +653,58 @@
         text-decoration: underline;
     }
 
+    /* ====== Subscribe Section ====== */
+        .subscribe-section {
+            background-color: var(--white);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 10px -2px rgba(30, 49, 72, 0.2);
+        }
+
+        .subscribe-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .subscribe-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+        }
+
+        .subscribe-section p {
+            color: var(--dark-blue);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .subscribe-section .subscribe-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 12px rgba(236, 125, 49, 0.35);
+        }
+
+        .subscribe-section .subscribe-btn:hover {
+            background-color: #d16b2b;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .subscribe-section .subscribe-btn i {
+            font-size: 1.1rem;
+        }
+
     /* ====== Footer (reused) ====== */
     .footer {
         background-color: var(--dark-blue);
@@ -688,7 +756,7 @@
         margin-bottom: 15px;
     }
 
-    .contact-info .icon {
+   .contact-info .icon {
         background-color: #555;
         color: var(--white);
         border-radius: 50%;
@@ -699,6 +767,34 @@
         align-items: center;
         margin-right: 15px;
     }
+.contact-info .contact-link {
+    display: flex;           
+    align-items: center;    
+    gap: 12px;              
+    color: #ccc;
+    text-decoration: none;
+}
+
+.contact-info .icon {
+    display: flex;          
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;         
+}
+
+.contact-info div {
+    margin-bottom: 15px;
+}
+
+.contact-info a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ccc;
+    text-decoration: none;
+}
     
     .social-icons a {
         display: inline-block;
