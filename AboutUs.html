@@ -15,12 +15,19 @@
 <body>
 
     <div class="alert-bar">
-        <p>Live better, everyday</p>
-        <div class="top-links">
-            <a href="#">Need Help?</a>
-            <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
-        </div>
+    <p>Live better, everyday</p>
+    <div class="top-links">
+        <a href="./ContactUs.html" class="help-link">Need Help?</a>
+        
+        <!-- Modern Search Bar -->
+        <form class="search-container" onsubmit="event.preventDefault();">
+            <input type="text" class="search-box" placeholder="Search..." aria-label="Search" />
+            <button type="button" class="search-icon" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
     </div>
+</div>
 
     <header class="site-header">
         <nav class="main-nav">
@@ -181,6 +188,170 @@
 </body>
 </html>
 
+<script>
+  document.addEventListener("touchstart", function(){}, true);
+
+  /* ============================================================
+   SITE SEARCH (Connecting the bar to the modal)
+   ============================================================ */
+  /* ============================================================
+   SITE SEARCH (Bulletproof Version)
+   ============================================================ */
+(function () {
+    // 1. Your Site Index (Keep your existing array)
+    const siteIndex = [
+        {
+            title: "Home",
+            url: "./index.html",
+            description: "Welcome to Gear Health Systems",
+            keywords: "home start landing welcome gear health"
+        },
+        {
+            title: "About Us",
+            url: "./AboutUs.html",
+            description: "Our mission, vision and core values",
+            keywords: "about mission vision values partners diversity commitment respect"
+        },
+        {
+            title: "Locations & Directions",
+            url: "./Locations.html",
+            description: "Marsabit Plaza, Ngong Road, Nairobi",
+            keywords: "location directions map address office marsabit plaza ngong nairobi visit"
+        },
+        {
+            title: "Departments & Services",
+            url: "./Services.html",
+            description: "Healthcare services we offer",
+            keywords: "services departments treatment care what we offer"
+        },
+        {
+            title: "Healthcare Products",
+            url: "./Products.html",
+            description: "Wellness, devices, skincare and supplements",
+            keywords: "products buy shop wellness devices skincare supplements health"
+        },
+        {
+            title: "Request an Appointment",
+            url: "./Appointment.html",
+            description: "Book or review an appointment",
+            keywords: "appointment booking book schedule review contact form"
+        },
+        {
+            title: "News & Health Library",
+            url: "./HealthNews.html",
+            description: "Latest health news and articles",
+            keywords: "news health library articles blog tips updates"
+        },
+        {
+            title: "Contact Us",
+            url: "./ContactUs.html",
+            description: "Get in touch with our team",
+            keywords: "contact email phone call whatsapp help support"
+        }
+    ];
+
+    // 2. DOM Elements
+    const overlay = document.getElementById('searchOverlay');
+    const modalInput = document.getElementById('searchInput');
+    const modalResults = document.getElementById('searchResults');
+    const closeBtn = document.getElementById('searchClose');
+    
+    // Target the header search elements
+    const headerSearchContainer = document.querySelector('.search-container');
+    const headerSearchBox = document.querySelector('.search-box');
+
+    // 3. Prevent the header bar from being typed in
+    if (headerSearchBox) {
+        headerSearchBox.addEventListener('keydown', (e) => {
+            e.preventDefault(); // Stop typing
+        });
+    }
+
+    // 4. Open Modal cleanly on Click
+    if (headerSearchContainer) {
+        headerSearchContainer.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); // Stops the default focus blur glitch
+            openModal();
+        });
+    }
+
+    // 5. Modal Functions
+    function openModal() {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        // Wait a tiny bit for the CSS transition to start, then focus the real input
+        setTimeout(() => modalInput.focus(), 150);
+    }
+
+    function closeModal() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        modalInput.value = '';
+        modalResults.innerHTML = '<li class="search-hint">Start typing to search…</li>';
+    }
+
+    // 6. Close Events
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    
+    if (overlay) {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal(); // Click outside to close
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    // 7. Search Logic (Same as before)
+    function search(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return [];
+        return siteIndex.map(page => {
+            const haystack = (page.title + ' ' + page.description + ' ' + page.keywords).toLowerCase();
+            let score = 0;
+            if (page.title.toLowerCase().includes(q)) score += 3;
+            if (page.keywords.toLowerCase().includes(q)) score += 2;
+            if (page.description.toLowerCase().includes(q)) score += 1;
+            return { ...page, score };
+        }).filter(p => p.score > 0).sort((a, b) => b.score - a.score);
+    }
+
+    function renderResults(matches, query) {
+        if (!query.trim()) {
+            modalResults.innerHTML = '<li class="search-hint">Start typing to search…</li>';
+            return;
+        }
+        if (matches.length === 0) {
+            modalResults.innerHTML = `<li class="search-hint">No results for "${query}"</li>`;
+            return;
+        }
+        modalResults.innerHTML = matches.map(page => `
+            <li>
+                <a href="${page.url}">
+                    <i class="fas fa-file-alt result-icon"></i>
+                    <div>
+                        <span class="result-title">${page.title}</span>
+                        <span class="result-desc">${page.description}</span>
+                    </div>
+                </a>
+            </li>
+        `).join('');
+    }
+
+    let debounce;
+    if (modalInput) {
+        modalInput.addEventListener('input', (e) => {
+            clearTimeout(debounce);
+            const q = e.target.value;
+            debounce = setTimeout(() => {
+                renderResults(search(q), q);
+            }, 150);
+        });
+    }
+})();
+</script>
+
 <style>
     :root {
     --primary-orange: #ec7d31;
@@ -269,6 +440,57 @@
 
   .main-nav a:hover::after {
     width: 100%;
+  }
+
+  /* ====== Modern Expanding Search Bar ====== */
+  .search-container {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    padding: 4px 8px 4px 16px;
+    margin-left: 15px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .search-container:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* The text inside the header bar */
+  .search-box {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--white);
+    font-size: 0.9rem;
+    width: 120px; /* Keep it a fixed size */
+    cursor: pointer;
+  }
+
+  .search-box::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* The Icon */
+  .search-icon {
+    background: transparent;
+    border: none;
+    color: var(--white);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .search-container:hover .search-icon {
+    color: var(--primary-orange);
   }
 
     /* ====== About Us Specific Styling ====== */

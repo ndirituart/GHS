@@ -11,15 +11,37 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="alert-bar">
-      <p>Live better, everyday</p>
-      <div class="top-links">
-        <a href="#">Need Help?</a>
-        <a href="#" class="search-btn"
-          ><i class="fas fa-search"></i> Search</a
-        >
-      </div>
+<div class="alert-bar">
+    <p>Live better, everyday</p>
+    <div class="top-links">
+        <a href="./ContactUs.html">Need Help?</a>
+        <button type="button" class="search-btn" id="searchToggle" aria-label="Open search">
+            <i class="fas fa-search"></i> Search
+        </button>
     </div>
+</div>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-modal">
+        <button class="search-close" id="searchClose" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Search Gear Health</h3>
+        <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Try 'appointment', 'products', 'location'..."
+                autocomplete="off"
+            />
+        </div>
+        <ul class="search-results" id="searchResults">
+            <li class="search-hint">Start typing to search…</li>
+        </ul>
+    </div>
+</div>
 
     <header class="site-header">
       <nav class="main-nav">
@@ -398,6 +420,154 @@
   .btn:hover {
     background-color: #d16b2b;
   }
+/* ====== Search Button ====== */
+.search-btn {
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-left: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    transition: color 0.2s;
+}
+.search-btn:hover { color: var(--primary-orange); }
+
+/* ====== Search Overlay ====== */
+.search-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 49, 72, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 8vh 1rem 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    z-index: 9999;
+}
+.search-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-modal {
+    background: var(--white);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    transform: translateY(-20px);
+    transition: transform 0.3s;
+}
+.search-overlay.open .search-modal { transform: translateY(0); }
+
+.search-modal h3 {
+    font-size: 1.15rem;
+    color: var(--dark-blue);
+    margin-bottom: 1rem;
+}
+
+.search-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    font-size: 1.25rem;
+    color: #999;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+}
+.search-close:hover { background: var(--light-gray); color: var(--dark-blue); }
+
+.search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid var(--medium-gray);
+    border-radius: 8px;
+    padding: 0 14px;
+    transition: border-color 0.2s;
+}
+.search-input-wrap:focus-within {
+    border-color: var(--primary-orange);
+}
+.search-input-wrap i {
+    color: #999;
+    font-size: 0.95rem;
+}
+.search-input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 0;
+    font-size: 1rem;
+    color: var(--dark-text);
+    background: transparent;
+    font-family: inherit;
+}
+
+.search-results {
+    list-style: none;
+    margin-top: 1rem;
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.search-results li { margin-bottom: 2px; }
+
+.search-results a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: var(--dark-text);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+.search-results a:hover,
+.search-results a:focus {
+    background: var(--light-gray);
+    text-decoration: none;
+}
+
+.search-results .result-icon {
+    color: var(--primary-orange);
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.search-results .result-title {
+    font-weight: 600;
+    color: var(--dark-blue);
+    display: block;
+}
+.search-results .result-desc {
+    font-size: 0.85rem;
+    color: #777;
+    display: block;
+    margin-top: 2px;
+}
+
+.search-hint {
+    padding: 16px 4px;
+    color: #999;
+    font-size: 0.9rem;
+    text-align: center;
+}
 
   /*For the card containers for our problem statement and solution*/
   .card-container {

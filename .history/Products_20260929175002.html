@@ -336,13 +336,42 @@
 </head>
 <body>
 
-    <div class="alert-bar">
-        <p>Live better, everyday</p>
-        <div class="top-links">
-            <a href="#">Need Help?</a>
-            <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
-        </div>
+<div class="alert-bar">
+    <p>Live better, everyday</p>
+    <div class="top-links">
+        <a href="./ContactUs.html" class="help-link">Need Help?</a>
+        
+        <!-- The Expanding Search Bar -->
+        <form class="search-container" onsubmit="event.preventDefault();">
+            <input type="text" class="search-box" placeholder="Search..." aria-label="Search" />
+            <button type="button" class="search-icon" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
     </div>
+</div>
+
+<!-- The Search Modal Overlay -->
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-modal">
+        <button class="search-close" id="searchClose" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Search Gear Health</h3>
+        <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Try 'appointment', 'products', 'location'..."
+                autocomplete="off"
+            />
+        </div>
+        <ul class="search-results" id="searchResults">
+            <li class="search-hint">Start typing to search…</li>
+        </ul>
+    </div>
+</div>
 
     <header class="site-header">
         <nav class="main-nav">

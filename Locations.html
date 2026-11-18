@@ -16,13 +16,42 @@ If there are multiple locations I can work on having user Google location neares
 </head>
 <body>
 
-    <div class="alert-bar">
-        <p>Live better, everyday</p>
-        <div class="top-links">
-            <a href="#">Need Help?</a>
-            <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
-        </div>
+<div class="alert-bar">
+    <p>Live better, everyday</p>
+    <div class="top-links">
+        <a href="./ContactUs.html" class="help-link">Need Help?</a>
+        
+        <!-- The Expanding Search Bar -->
+        <form class="search-container" onsubmit="event.preventDefault();">
+            <input type="text" class="search-box" placeholder="Search..." aria-label="Search" />
+            <button type="button" class="search-icon" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
     </div>
+</div>
+
+<!-- The Search Modal Overlay -->
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-modal">
+        <button class="search-close" id="searchClose" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Search Gear Health</h3>
+        <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Try 'appointment', 'products', 'location'..."
+                autocomplete="off"
+            />
+        </div>
+        <ul class="search-results" id="searchResults">
+            <li class="search-hint">Start typing to search…</li>
+        </ul>
+    </div>
+</div>
 
     <header class="site-header">
         <nav class="main-nav">
@@ -136,6 +165,156 @@ If there are multiple locations I can work on having user Google location neares
 </footer>
 </body>
 </html>
+
+<script>
+    /* ============================================================
+   SITE SEARCH
+   ============================================================ */
+(function () {
+    // ---- 1. Site Index: everything searchable ----
+    // Add entries as your site grows. Keywords help match synonyms.
+    const siteIndex = [
+        {
+            title: "Home",
+            url: "./index.html",
+            description: "Welcome to Gear Health Systems",
+            keywords: "home start landing welcome gear health"
+        },
+        {
+            title: "About Us",
+            url: "./AboutUs.html",
+            description: "Our mission, vision and core values",
+            keywords: "about mission vision values partners diversity commitment respect"
+        },
+        {
+            title: "Locations & Directions",
+            url: "./Locations.html",
+            description: "Marsabit Plaza, Ngong Road, Nairobi",
+            keywords: "location directions map address office marsabit plaza ngong nairobi visit"
+        },
+        {
+            title: "Departments & Services",
+            url: "./Services.html",
+            description: "Healthcare services we offer",
+            keywords: "services departments treatment care what we offer"
+        },
+        {
+            title: "Healthcare Products",
+            url: "./Products.html",
+            description: "Wellness, devices, skincare and supplements",
+            keywords: "products buy shop wellness devices skincare supplements health"
+        },
+        {
+            title: "Request an Appointment",
+            url: "./Appointment.html",
+            description: "Book or review an appointment",
+            keywords: "appointment booking book schedule review contact form"
+        },
+        {
+            title: "News & Health Library",
+            url: "./HealthNews.html",
+            description: "Latest health news and articles",
+            keywords: "news health library articles blog tips updates"
+        },
+        {
+            title: "Contact Us",
+            url: "./ContactUs.html",
+            description: "Get in touch with our team",
+            keywords: "contact email phone call whatsapp help support"
+        }
+    ];
+
+    // ---- 2. DOM refs ----
+    const toggle  = document.getElementById('searchToggle');
+    const overlay = document.getElementById('searchOverlay');
+    const input   = document.getElementById('searchInput');
+    const results = document.getElementById('searchResults');
+    const closeBtn = document.getElementById('searchClose');
+
+    if (!toggle || !overlay) return;
+
+    // ---- 3. Open / close ----
+    function openSearch() {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        setTimeout(() => input.focus(), 100);
+    }
+    function closeSearch() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        input.value = '';
+        results.innerHTML = '<li class="search-hint">Start typing to search…</li>';
+    }
+
+    toggle.addEventListener('click', openSearch);
+    closeBtn.addEventListener('click', closeSearch);
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeSearch();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSearch();
+        // Optional: Ctrl/Cmd+K opens search
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openSearch();
+        }
+    });
+
+    // ---- 4. Search logic ----
+    function search(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return [];
+
+        return siteIndex
+            .map(page => {
+                const haystack = (page.title + ' ' + page.description + ' ' + page.keywords).toLowerCase();
+                // Score: title match > keyword match > description match
+                let score = 0;
+                if (page.title.toLowerCase().includes(q)) score += 3;
+                if (page.keywords.toLowerCase().includes(q)) score += 2;
+                if (page.description.toLowerCase().includes(q)) score += 1;
+                return { ...page, score };
+            })
+            .filter(p => p.score > 0)
+            .sort((a, b) => b.score - a.score);
+    }
+
+    // ---- 5. Render results ----
+    function renderResults(matches, query) {
+        if (!query.trim()) {
+            results.innerHTML = '<li class="search-hint">Start typing to search…</li>';
+            return;
+        }
+        if (matches.length === 0) {
+            results.innerHTML = `<li class="search-hint">No results for "${query}"</li>`;
+            return;
+        }
+        results.innerHTML = matches.map(page => `
+            <li>
+                <a href="${page.url}">
+                    <i class="fas fa-file-alt result-icon"></i>
+                    <div>
+                        <span class="result-title">${page.title}</span>
+                        <span class="result-desc">${page.description}</span>
+                    </div>
+                </a>
+            </li>
+        `).join('');
+    }
+
+    // ---- 6. Debounced input ----
+    let debounce;
+    input.addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        const q = e.target.value;
+        debounce = setTimeout(() => {
+            renderResults(search(q), q);
+        }, 150);
+    });
+})();
+</script>
 
 <style>
     :root {
