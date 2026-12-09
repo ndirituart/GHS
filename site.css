@@ -122,6 +122,18 @@ body .footer .contact-button, body .footer .social-icons a:hover { background: v
   background: var(--light-gray);
 }
 .ghs-panel h2, .ghs-panel p { margin: 0; }
+.gsort-app-preview {
+  display: block;
+  width: min(100%, 800px);
+  border-radius: .75rem;
+  overflow: hidden;
+  box-shadow: 0 .25rem .75rem rgb(0 0 0 / 15%);
+}
+.gsort-app-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .app-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .app-demo img { display: block; max-width: 100%; max-height: 34rem; width: auto; height: auto; }
 .self-help-page { font: 1rem/1.6 system-ui, sans-serif; }

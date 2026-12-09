@@ -108,8 +108,7 @@
                     walking pace, and pulse rate, empowering you to take
                     charge of your health.
                   </p>
-                  <span></span>
-                  <div><a class="ghs-button" href="./SelfHelp.html">Explore</a></div>
+                  <a href="./SelfHelp.html" target="_blank" rel="noopener noreferrer" class="read-more">Explore <i class="fas fa-external-link-alt"></i></a>
                 </div>
               </div>
             </div>
@@ -143,13 +142,47 @@
                 </div>
               </div>
             </div>
+
+            <!-- Nutrition Page -->
+            <div class="col-md-4">
+              <div class="service-card">
+                <img src="./Media/Nutrition.jpg" alt="Nutrition Services" />
+                <div class="service-card-body">
+                  <h3>Nutrition Services</h3>
+                  <p>
+                    Nutrition services focus on promoting healthy eating habits, providing
+                     dietary guidance, and supporting overall wellness through personalized 
+                     nutrition plans.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fitness -->
+            <div class="col-md-4">
+              <div class="service-card">
+                <img src="./Media/Fitness.jpg" alt="Fitness Services" />
+                <div class="service-card-body">
+                  <h3>Fitness Services</h3>
+                  <p>
+                    Fitness services encompass a range of physical activities, exercise programs, 
+                    and wellness initiatives designed to improve strength, endurance, and overall 
+                    health. 
+                  </p>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
-      <section class="ghs-panel" aria-labelledby="self-help-title">
-        <h2 id="self-help-title">Self Help</h2>
-        <p>Play with our interactive health tools.</p>
-        <div><a class="ghs-button" href="./SelfHelp.html">Explore</a></div>
+
+      <section class="ghs-panel" aria-labelledby="gsort-app-title">
+        <h2 id="gsort-app-title">GSort Mobile App</h2>
+        <p>Contact us, stay in touch and use our interactive health tools on the go.</p>
+        <a class="gsort-app-preview" href="https://play.google.com/store/apps/details?id=com.gearhealthsystem.app.twa" target="_blank" rel="noopener">
+          <img src="./Media/GSort%20App.gif" width="800" height="200" alt="Get GSort on Google Play">
+        </a>
       </section>
     </main>
 
@@ -474,6 +507,21 @@
         color: var(--dark-blue);
         margin-bottom: 1rem;
       }
+
+      /*For th link to self help page*/
+      .read-more {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--primary-orange);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .read-more:hover {
+        text-decoration: underline;
+    }
+
 
       /* ====== Alternating Feature Layout ====== */
       .container {
