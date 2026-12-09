@@ -125,9 +125,21 @@ body .footer .contact-button, body .footer .social-icons a:hover { background: v
 .calculator output { display: block; min-height: 3.25rem; padding: .5rem; background: var(--light-gray); font-weight: 650; }
 @media (max-width: 52rem) {
   body .site-header { position: static; }
-  .menu-toggle:not([hidden]) { display: inline-flex; align-items: center; }
+  .menu-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .menu-toggle::before {
+    content: "";
+    width: 1.125rem;
+    height: .125rem;
+    background: currentColor;
+    box-shadow: 0 -.3125rem currentColor, 0 .3125rem currentColor;
+  }
+  body .main-nav[hidden] { display: none; }
+  .menu-toggle + .main-nav { margin-top: .5rem; }
   body .main-nav ul { flex-direction: column; align-items: stretch; }
-  body .main-nav ul[hidden] { display: none; }
   body .main-nav a { display: flex; }
   body .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

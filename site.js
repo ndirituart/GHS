@@ -1,5 +1,5 @@
 const menuToggle = document.querySelector('.menu-toggle');
-const menu = document.querySelector('#site-navigation ul');
+const menu = document.querySelector('#site-navigation');
 
 if (menuToggle && menu) {
   const mobile = window.matchMedia('(max-width: 52rem)');
