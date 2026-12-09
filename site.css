@@ -10,6 +10,31 @@
 }
 body { margin: 0; color: var(--dark-blue); background: var(--white); }
 :focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 3px; }
+.page-banner {
+  padding: clamp(2.5rem, 7vw, 5rem) 1rem;
+  background: var(--dark-blue);
+  color: var(--white);
+  text-align: center;
+}
+body h1.page-title {
+  margin: 0 auto .75rem;
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+body h1.page-title:last-child { margin-bottom: 0; }
+.page-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: .25rem;
+  margin: 1rem auto 0;
+  border-radius: .125rem;
+  background: var(--primary-orange);
+}
+.self-help-hero .page-title::after { margin-inline-start: 0; }
+body :is(h2, h3) { line-height: 1.25; text-wrap: balance; }
 body .alert-bar {
   display: flex;
   flex-flow: row wrap;
@@ -46,7 +71,12 @@ body .main-nav a {
   color: var(--dark-blue);
   text-decoration: none;
 }
-body .main-nav a:hover, body .main-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--primary-orange); text-underline-offset: .35em; }
+body .main-nav a:hover,
+body .main-nav a:focus-visible { text-decoration: underline; text-underline-offset: .35em; }
+body .main-nav a[aria-current="page"] {
+  text-decoration: underline var(--primary-orange) .2em;
+  text-underline-offset: .35em;
+}
 body .main-nav a::after { content: none; }
 .menu-toggle, .ghs-button {
   box-sizing: border-box;
@@ -96,7 +126,7 @@ body .footer .contact-button, body .footer .social-icons a:hover { background: v
 .app-demo img { display: block; max-width: 100%; max-height: 34rem; width: auto; height: auto; }
 .self-help-page { font: 1rem/1.6 system-ui, sans-serif; }
 .self-help-hero { padding: clamp(2rem, 6vw, 5rem) max(1rem, calc((100% - 72rem) / 2)); background: var(--light-gray); }
-.self-help-hero h1 { margin: .5rem 0; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.12; }
+.self-help-hero .page-title { padding-top: .5rem; }
 .self-help-hero p { margin: 0; max-width: 55ch; }
 .self-help-page a:not(.ghs-button, .footer a, .alert-bar a, .main-nav a), .app-demo a { color: var(--dark-blue); text-decoration: underline; }
 .calculator-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; }

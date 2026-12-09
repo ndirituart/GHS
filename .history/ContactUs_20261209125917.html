@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./Media/Favicon.png">
+    <link rel="shortcut icon" href="./Media/Favicon.png">
+    <link rel="apple-touch-icon" href="./Media/Favicon.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gear Health System - Booking an Appointment</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <link rel="stylesheet" href="./site.css">
+    <script src="./site.js" defer></script>
+  </head>
+<body>
+
+    <!-- Toast notification container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+<div class="alert-bar">
+    <p>Live better, everyday</p>
+    <div class="top-links">
+        <a href="./ContactUs.html" class="help-link">Need Help?</a>
+
+        <!-- The Expanding Search Bar -->
+        <form class="search-container" onsubmit="event.preventDefault();">
+            <input type="text" class="search-box" placeholder="Search..." aria-label="Search" />
+            <button type="button" class="search-icon" id="searchToggle" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- The Search Modal Overlay -->
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-modal">
+        <button class="search-close" id="searchClose" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3>Search Gear Health</h3>
+        <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Try 'appointment', 'products', 'location'..."
+                autocomplete="off"
+            />
+        </div>
+        <ul class="search-results" id="searchResults">
+            <li class="search-hint">Start typing to search…</li>
+        </ul>
+    </div>
+</div>
+
+    <header class="site-header">
+        <button type="button" class="menu-toggle" aria-expanded="true" aria-controls="site-navigation" hidden>Menu</button>
+      <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="AboutUs.html">About Us</a></li>
+              <li><a href="Locations.html">Locations &amp; Directions</a></li>
+              <li><a href="Services.html">Departments &amp; Services</a></li>
+              <li><a href="Products.html">Healthcare Products</a></li>
+              <li><a href="Appointment.html">Request an Appointment</a></li>
+              <li><a href="HealthNews.html">News &amp; Health Library</a></li>
+              <li><a href="ContactUs.html" aria-current="page">Contact Us</a></li>
+              <li><a href="Problem.html">Problem Statement</a></li>
+              <li><a href="Solutions.html">Solutions</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ====== Contact Section (inquiries only) ====== -->
+    <!-- ====== Contact / Get in Touch Section ====== -->
+<section class="contact-section">
+    <div class="contact-header">
+        <h1 class="page-title">Get in Touch</h1>
+        <p>Choose what you'd like to do and we'll help you right away.</p>
+    </div>
+
+    <div class="action-grid">
+        <!-- Card 1: Book Appointment -->
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3>Book an Appointment</h3>
+            <p>Would you love to enquire or book an appointment? Fill out our Google form and we'll be in touch shortly.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfQzCrOromY01pIDyc_OX3e8jI4LUd2yMz563LN4uyxMi4Lhg/viewform?usp=send_form"
+               class="action-btn" target="_blank" rel="noopener">
+                Book an Appointment <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- Card 2: Review Appointment -->
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <h3>Review Your Appointment</h3>
+            <p>Would you love to review an appointment you had with us? Share your feedback through our short form.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe4zQDUO522-PCYaeHDn3I662DJQfatgXMOv30kUePuuG7c_A/viewform"
+               class="action-btn" target="_blank" rel="noopener">
+                Leave a Review <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+
+   <footer class="footer">
+    <!-- Column 1: About -->
+    <div class="footer-section">
+        <h4>ABOUT GEAR HEALTH SYSTEMS.</h4>
+        <p>
+            Gear Health Systems is Disrupting Access Barriers to Quality Healthcare
+            in Africa.
+        </p>
+        <a href="./ContactUs.html" class="contact-button">Contact Us</a>
+    </div>
+
+    <!-- Column 2: Reach Out -->
+    <div class="footer-section">
+        <h4>REACH OUT</h4>
+        <div class="contact-info">
+            <!-- Phone → Dialer -->
+            <a href="tel:+254713152100" class="contact-link">
+                <span class="icon"><i class="fas fa-phone"></i></span>
+                <span>+254 (0)713 152 100</span>
+            </a>
+
+            <!-- Email → Mail App -->
+            <a href="mailto:info@gearhealthsystem.com" class="contact-link">
+                <span class="icon"><i class="fas fa-envelope"></i></span>
+                <span>info@gearhealthsystem.com</span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/254713152100?text=Hello%20Gear%20Health%2C%20I%27d%20like%20to%20enquire%20about%20your%20services."
+               class="contact-link" target="_blank" rel="noopener">
+                <span class="icon whatsapp-icon"><i class="fab fa-whatsapp"></i></span>
+                <span>Chat on WhatsApp</span>
+            </a>
+        </div>
+
+        <div class="social-icons">
+            <a href="https://x.com/GearHealthSys" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://ke.linkedin.com/company/gear-health" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/gearhealthsys/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/GearHealthSys#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.youtube.com/channel/UCQjUg2zZ-jx1KfQMcDkmr7w" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+
+    <!-- Column 3: Navigate -->
+    <div class="footer-section">
+        <h4>NAVIGATE</h4>
+        <ul>
+            <li><a href="./AboutUs.html">About Us</a></li>
+            <li><a href="./Locations.html">Locations & Directions</a></li>
+            <li><a href="./Services.html">Departments & Services</a></li>
+            <li><a href="./SelfHelp.html">Self Help</a></li>
+            <li><a href="./Products.html">Our Products</a></li>
+            <li><a href="./Appointment.html">Request an Appointment</a></li>
+            <li><a href="./HealthNews.html">News & Health Library</a></li>
+            <li><a href="./ContactUs.html">Contact Us</a></li>
+        </ul>
+    </div>
+</footer>
+
+    <script>
+    /* ============================================================
+   SITE SEARCH
+   ============================================================ */
+(function () {
+    // ---- 1. Site Index: everything searchable ----
+    // Add entries as your site grows. Keywords help match synonyms.
+    const siteIndex = [
+        { title: "Self Help", url: "./SelfHelp.html", description: "BMI, walking pace and pulse rate calculators", keywords: "bmi calculator self help weight pulse walking fitness" },
+        {
+            title: "Home",
+            url: "./index.html",
+            description: "Welcome to Gear Health Systems",
+            keywords: "home start landing welcome gear health"
+        },
+        {
+            title: "About Us",
+            url: "./AboutUs.html",
+            description: "Our mission, vision and core values",
+            keywords: "about mission vision values partners diversity commitment respect"
+        },
+        {
+            title: "Locations & Directions",
+            url: "./Locations.html",
+            description: "Marsabit Plaza, Ngong Road, Nairobi",
+            keywords: "location directions map address office marsabit plaza ngong nairobi visit"
+        },
+        {
+            title: "Departments & Services",
+            url: "./Services.html",
+            description: "Healthcare services we offer",
+            keywords: "services departments treatment care what we offer"
+        },
+        {
+            title: "Healthcare Products",
+            url: "./Products.html",
+            description: "Wellness, devices, skincare and supplements",
+            keywords: "products buy shop wellness devices skincare supplements health"
+        },
+        {
+            title: "Request an Appointment",
+            url: "./Appointment.html",
+            description: "Book or review an appointment",
+            keywords: "appointment booking book schedule review contact form"
+        },
+        {
+            title: "News & Health Library",
+            url: "./HealthNews.html",
+            description: "Latest health news and articles",
+            keywords: "news health library articles blog tips updates"
+        },
+        {
+            title: "Contact Us",
+            url: "./ContactUs.html",
+            description: "Get in touch with our team",
+            keywords: "contact email phone call whatsapp help support"
+        }
+    ];
+
+    // ---- 2. DOM refs ----
+    const toggle  = document.getElementById('searchToggle');
+    const overlay = document.getElementById('searchOverlay');
+    const input   = document.getElementById('searchInput');
+    const results = document.getElementById('searchResults');
+    const closeBtn = document.getElementById('searchClose');
+
+    if (!toggle || !overlay) return;
+
+    // ---- 3. Open / close ----
+    function openSearch() {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        setTimeout(() => input.focus(), 100);
+    }
+    function closeSearch() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        input.value = '';
+        results.innerHTML = '<li class="search-hint">Start typing to search…</li>';
+    }
+
+    toggle.addEventListener('click', openSearch);
+    closeBtn.addEventListener('click', closeSearch);
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeSearch();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSearch();
+        // Optional: Ctrl/Cmd+K opens search
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openSearch();
+        }
+    });
+
+    // ---- 4. Search logic ----
+    function search(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return [];
+
+        return siteIndex
+            .map(page => {
+                const haystack = (page.title + ' ' + page.description + ' ' + page.keywords).toLowerCase();
+                // Score: title match > keyword match > description match
+                let score = 0;
+                if (page.title.toLowerCase().includes(q)) score += 3;
+                if (page.keywords.toLowerCase().includes(q)) score += 2;
+                if (page.description.toLowerCase().includes(q)) score += 1;
+                return { ...page, score };
+            })
+            .filter(p => p.score > 0)
+            .sort((a, b) => b.score - a.score);
+    }
+
+    // ---- 5. Render results ----
+    function renderResults(matches, query) {
+        if (!query.trim()) {
+            results.innerHTML = '<li class="search-hint">Start typing to search…</li>';
+            return;
+        }
+        if (matches.length === 0) {
+            results.textContent = "No results for " + query;
+            return;
+        }
+        results.innerHTML = matches.map(page => `
+            <li>
+                <a href="${page.url}">
+                    <i class="fas fa-file-alt result-icon"></i>
+                    <div>
+                        <span class="result-title">${page.title}</span>
+                        <span class="result-desc">${page.description}</span>
+                    </div>
+                </a>
+            </li>
+        `).join('');
+    }
+
+    // ---- 6. Debounced input ----
+    let debounce;
+    input.addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        const q = e.target.value;
+        debounce = setTimeout(() => {
+            renderResults(search(q), q);
+        }, 150);
+    });
+})();
+
+        (function() {
+            const form = document.getElementById('appointmentForm');
+            const submitBtn = form.querySelector('.submit-btn');
+
+            // ---- Toast notification helper ----
+            function showToast(type, title, message, duration = 6000) {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+
+                let iconClass = '';
+                if (type === 'pending') iconClass = 'fa-spinner fa-spin';
+                else if (type === 'success') iconClass = 'fa-check-circle';
+                else if (type === 'failed') iconClass = 'fa-exclamation-circle';
+
+                toast.innerHTML = `
+                    <div class="toast-icon"><i class="fas ${iconClass}"></i></div>
+                    <div class="toast-content">
+                        <div class="toast-title">${title}</div>
+                        <div class="toast-message">${message}</div>
+                    </div>
+                `;
+
+                container.appendChild(toast);
+
+                // Auto-dismiss after duration
+                const timeoutId = setTimeout(() => {
+                    dismissToast(toast);
+                }, duration);
+
+                // Optional: click to dismiss
+                toast.addEventListener('click', () => {
+                    clearTimeout(timeoutId);
+                    dismissToast(toast);
+                });
+
+                return toast;
+            }
+
+            function dismissToast(toast) {
+                if (!toast.parentNode) return;
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 350);
+            }
+
+            //form handling done with Google Forms
+
+        });
+
+
+    </script>
+</body>
+</html>
