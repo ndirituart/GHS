@@ -1,0 +1,33 @@
+<!--title: Request an Appointment - Gear Health Systems-->
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:clamp(32px,6vw,96px);align-items:center;border-radius:40px;background:var(--paper);padding:clamp(32px,6vw,88px);position:relative;overflow:hidden}
+.book p{margin:0;font-size:clamp(22px,2.4vw,32px);line-height:1.35;font-weight:500;letter-spacing:-.02em;max-width:30ch}
+.book p strong{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--orange);font-size:1.12em}
+.book p .thanks{display:block;margin-top:22px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15em;color:var(--navy)}
+.book .go{position:relative;display:grid;place-items:center;width:clamp(180px,20vw,240px);aspect-ratio:1;border-radius:50%;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;transition:background .4s,color .4s,translate .5s var(--ease)}
+.book .go:hover{background:var(--navy)}
+.book .go::before,.book .go::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid var(--orange);opacity:.5;animation:ripple 2.8s var(--ease) infinite}
+.book .go::after{animation-delay:1.4s}
+@keyframes ripple{from{transform:scale(.9);opacity:.6}to{transform:scale(1.35);opacity:0}}
+.book .go span{display:flex;flex-direction:column;align-items:center;gap:8px}
+.book .go i{font-size:.8em;transition:transform .5s var(--ease)}
+.book .go:hover i{transform:rotate(-45deg)}
+@media(max-width:820px){.book{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<main class="appointment-page-content">
+  <section class="phero appointment-hero">
+    <img class="mark-bg" src="./Media/web/mark.png" alt="">
+    <div class="wrap">
+      <h1 class="page-title split">Book an *Appointment*</h1>
+      <p class="lead">Welcome to Gear Health Clinic, better healthcare for you.</p>
+    </div>
+  </section>
+  <section class="sec appointment-form-section">
+    <div class="wrap">
+      <div class="book rv appointment-form">
+        <p class="appointment-text">To book an appointment, please click the <strong>“Book Us”</strong> button below. You will be redirected to our Google Form where you can provide your details and select a suitable date and time for your appointment.<span class="thanks">We look forward to serving you!</span></p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfQzCrOromY01pIDyc_OX3e8jI4LUd2yMz563LN4uyxMi4Lhg/viewform" class="go appointment-button" target="_blank" rel="noopener"><span>Book Us <i class="fas fa-arrow-right"></i></span></a>
+      </div>
+    </div>
+  </section>
+</main>

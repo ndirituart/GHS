@@ -1,0 +1,152 @@
+<!--title: Self Help - Gear Health Systems-->
+<style>
+.calcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px);align-items:stretch}
+.calc{position:relative;border-radius:32px;padding:clamp(26px,2.8vw,38px);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.calc.k1{background:var(--navy);color:#fff}
+.calc.k2{background:var(--paper)}
+.calc.k3{background:var(--orange);color:#fff}
+.calc .art{height:64px;margin:-4px 0 6px}
+.calc .art svg{width:100%;height:100%;overflow:visible}
+.calc h2{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.calc>p{margin:0;font-size:16px;opacity:.85}
+.calc>p a{font-weight:600}
+.calc.k1>p a{color:#fff;text-decoration-color:var(--orange);text-underline-offset:3px}
+.calc.k3>p a{color:#fff;text-underline-offset:3px}
+.calc form{margin-top:auto;display:flex;flex-direction:column;gap:14px;padding-top:10px}
+.calc label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.calc input{font:600 22px var(--sans);height:60px;padding:0 18px;border-radius:16px;border:1.5px solid transparent;outline:0;color:var(--navy);background:#fff;transition:border-color .3s,box-shadow .3s;-moz-appearance:textfield;width:100%}
+.calc input::-webkit-outer-spin-button,.calc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc.k2 input{border-color:var(--line)}
+.calc input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgb(236 125 49/.25)}
+.calc.k3 input:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgb(30 49 72/.25)}
+.calc input:user-invalid{border-color:#c0392b}
+.calc button{justify-content:center;width:100%;min-height:54px;font-size:15px}
+.calc.k1 button{background:var(--orange)}.calc.k1 button::before{background:#fff}.calc.k1 button:hover{color:var(--navy)}
+.calc.k3 button{background:var(--navy)}.calc.k3 button::before{background:#fff}.calc.k3 button:hover{color:var(--navy)}
+.calc output{display:block;min-height:0;font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);line-height:1.15;letter-spacing:-.01em;border-radius:18px;padding:0 4px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.calc output.show{opacity:1;transform:none;padding:14px 4px 2px}
+.calc .err{margin:0;font-size:14px;font-weight:600;min-height:0}
+/* decorative motion */
+.ecg{stroke-dasharray:420;stroke-dashoffset:420;animation:ecg 2.6s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-420}}
+.walker{offset-path:path("M0 40 C 60 10, 120 70, 180 40 S 300 10, 360 40");animation:walk 5s ease-in-out infinite alternate}
+@keyframes walk{from{offset-distance:0%}to{offset-distance:100%}}
+.needle{transform-origin:180px 60px;animation:needle 3.4s var(--ease) infinite alternate}
+@keyframes needle{from{transform:rotate(-60deg)}to{transform:rotate(55deg)}}
+@media(max-width:980px){.calcs{grid-template-columns:1fr;max-width:620px;margin-inline:auto}}
+</style>
+<main id="main-content" class="self-help-page">
+  <section class="phero self-help-hero">
+    <img class="mark-bg" src="./Media/web/mark.png" alt="">
+    <div class="wrap">
+      <a class="crumb" href="./Services.html"><i class="fas fa-arrow-left"></i> Departments &amp; Services</a>
+      <h1 class="page-title split">Self *Help*</h1>
+      <p class="lead">Check your BMI, see how fast you walk, or turn a 30-second pulse count into beats per minute.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap calcs calculator-grid">
+      <article class="calc k1 rv calculator">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 70" preserveAspectRatio="xMidYMid meet">
+            <path d="M80 60 A100 100 0 0 1 280 60" fill="none" stroke="rgb(255 255 255/.18)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M80 60 A100 100 0 0 1 280 60" fill="none" stroke="#ec7d31" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 18"/>
+            <line class="needle" x1="180" y1="60" x2="180" y2="-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="180" cy="60" r="7" fill="#ec7d31"/>
+          </svg>
+        </div>
+        <h2>Adult BMI</h2>
+        <p>For adults age 20 and older. BMI is one screening measure to consider alongside other health information.</p>
+        <p><a href="https://www.cdc.gov/bmi/adult-calculator/index.html" target="_blank" rel="noopener">About adult BMI</a></p>
+        <form data-calculator="bmi" novalidate>
+          <label>Height (cm)<input name="height" type="number" inputmode="decimal" min="1" max="300" step="any" required></label>
+          <label>Weight (kg)<input name="weight" type="number" inputmode="decimal" min="1" max="700" step="any" required></label>
+          <button class="pill o ghs-button" type="submit">Calculate BMI</button>
+          <p class="err" role="alert"></p>
+          <output aria-live="polite"></output>
+        </form>
+      </article>
+
+      <article class="calc k2 rv d1 calculator">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 70">
+            <path d="M0 40 C 60 10, 120 70, 180 40 S 300 10, 360 40" fill="none" stroke="#1e3148" stroke-opacity=".25" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <circle class="walker" r="9" fill="#ec7d31"/>
+          </svg>
+        </div>
+        <h2>Walking pace</h2>
+        <p>Find your average pace per kilometre and your speed in kilometres per hour.</p>
+        <form data-calculator="pace" novalidate>
+          <label>Distance (km)<input name="distance" type="number" inputmode="decimal" min="0.01" max="500" step="any" required></label>
+          <label>Time (minutes)<input name="minutes" type="number" inputmode="decimal" min="0.1" max="10000" step="any" required></label>
+          <button class="pill n ghs-button" type="submit">Calculate pace</button>
+          <p class="err" role="alert"></p>
+          <output aria-live="polite"></output>
+        </form>
+      </article>
+
+      <article class="calc k3 rv d2 calculator">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 70">
+            <path d="M0 40 H110 L125 40 L135 10 L150 66 L162 24 L172 40 H360" fill="none" stroke="rgb(255 255 255/.3)" stroke-width="3" stroke-linejoin="round"/>
+            <path class="ecg" d="M0 40 H110 L125 40 L135 10 L150 66 L162 24 L172 40 H360" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>Pulse rate</h2>
+        <p>While sitting, place two fingers on the inside of your wrist and count your pulse for 30 seconds.</p>
+        <p><a href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates" target="_blank" rel="noopener">How to check your pulse</a></p>
+        <form data-calculator="pulse" novalidate>
+          <label>Beats counted in 30 seconds<input name="beats" type="number" inputmode="numeric" min="1" max="150" step="1" required></label>
+          <button class="pill n ghs-button" type="submit">Calculate pulse rate</button>
+          <p class="err" role="alert"></p>
+          <output aria-live="polite"></output>
+        </form>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+{
+/* Self Help calculators — same formulas and wording as before */
+const format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const calculators = {
+  bmi(v) {
+    const bmi = v.weight / (v.height / 100) ** 2;
+    return 'Your BMI is ' + format.format(bmi) + ' kg/m².';
+  },
+  pace(v) {
+    const secondsPerKm = Math.round(v.minutes * 60 / v.distance);
+    const seconds = String(secondsPerKm % 60).padStart(2, '0');
+    return Math.floor(secondsPerKm / 60) + ':' + seconds + ' min/km · ' + format.format(v.distance * 60 / v.minutes) + ' km/h';
+  },
+  pulse(v) {
+    return format.format(v.beats * 2) + ' beats per minute';
+  }
+};
+
+document.querySelectorAll('[data-calculator]').forEach(form => {
+  const output = form.querySelector('output');
+  const err = form.querySelector('.err');
+  const clear = () => { output.classList.remove('show'); output.textContent = ''; err.textContent = ''; };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    clear();
+    // Check every field; show the browser's own message for the first problem
+    for (const input of form.querySelectorAll('input')) {
+      if (!input.checkValidity()) {
+        err.textContent = input.closest('label').firstChild.textContent.trim() + ': ' + input.validationMessage;
+        input.focus();
+        return;
+      }
+    }
+    const values = Object.fromEntries([...form.querySelectorAll('input')].map(i => [i.name, Number(i.value)]));
+    output.textContent = calculators[form.dataset.calculator](values);
+    requestAnimationFrame(() => output.classList.add('show'));
+  });
+
+  form.addEventListener('input', clear);
+});
+}
+</script>

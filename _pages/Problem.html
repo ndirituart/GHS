@@ -1,0 +1,54 @@
+<!--title: Problem Statement - Gear Health Systems-->
+<style>
+.probs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.prob{position:relative;display:flex;flex-direction:column;gap:20px}
+.prob .ring{position:relative;aspect-ratio:3/4;border-radius:999px;overflow:hidden;background:var(--paper);transition:border-radius 1s var(--ease)}
+.prob:hover .ring{border-radius:28px}
+.prob .ring img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease)}
+.prob:hover .ring img{transform:scale(1.02)}
+.prob .ring::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.35;transition:opacity .8s}
+.prob:hover .ring::after{opacity:0}
+.prob.c1 .ring::after{background:var(--orange)}
+.prob.c2 .ring::after{background:#7a2e2e}
+.prob.c3 .ring::after{background:var(--navy)}
+.prob.c4 .ring::after{background:#ffffff}
+.prob h3{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:.02em}
+.prob h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--orange);flex:none}
+.prob p{margin:0;font-size:17px;opacity:.82;max-width:30ch}
+.prob:nth-child(even){margin-top:clamp(0px,6vw,96px)}
+@media(max-width:980px){.probs{grid-template-columns:repeat(2,minmax(0,1fr))}.prob:nth-child(even){margin-top:48px}}
+@media(max-width:520px){.probs{grid-template-columns:1fr}.prob:nth-child(even){margin-top:0}.prob .ring{aspect-ratio:4/3;border-radius:28px}}
+</style>
+<main>
+  <section class="phero problems-header">
+    <img class="mark-bg" src="./Media/web/mark.png" alt="">
+    <div class="wrap">
+      <h1 class="page-title split">Problem *Statement*</h1>
+      <p class="lead">We've built services that help us achieve our goals.</p>
+    </div>
+  </section>
+  <section class="sec problems-section">
+    <div class="wrap probs problems-grid">
+      <div class="prob c1 rv problem-item">
+        <div class="ring"><img src="./Media/web/Access.jpg" alt="Access Icon" data-par="0.05" loading="lazy"></div>
+        <h3>ACCESS</h3>
+        <p>Digitally fulfilling medicines and equipment to consumers and hospitals.</p>
+      </div>
+      <div class="prob c2 rv d1 problem-item">
+        <div class="ring"><img src="./Media/web/Savings.jpg" alt="Savings Icon" data-par="0.05" loading="lazy"></div>
+        <h3>SAVINGS</h3>
+        <p>Families can save money on medicine and equipment.</p>
+      </div>
+      <div class="prob c3 rv d2 problem-item">
+        <div class="ring"><img src="./Media/web/Quality.jpg" alt="Quality Icon" data-par="0.05" loading="lazy"></div>
+        <h3>QUALITY</h3>
+        <p>Providing quality products and high measuring standards.</p>
+      </div>
+      <div class="prob c4 rv d3 problem-item">
+        <div class="ring"><img src="./Media/web/Sustainability.jpg" alt="Sustainability Icon" data-par="0.05" loading="lazy"></div>
+        <h3>SUSTAINABILITY</h3>
+        <p>Proper Repair, Recycle and Reuse to save money.</p>
+      </div>
+    </div>
+  </section>
+</main>

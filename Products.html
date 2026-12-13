@@ -1,489 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="./Media/Favicon.png">
-    <link rel="shortcut icon" href="./Media/Favicon.png">
-    <link rel="apple-touch-icon" href="./Media/Favicon.png">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gear Health System - Healthcare Products</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <link rel="stylesheet" href="./site.css">
-    <script src="./site.js" defer></script>
-  </head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Products - Gear Health Systems</title>
+<link rel="icon" type="image/png" href="./Media/web/favicon.png">
+<link rel="apple-touch-icon" href="./Media/web/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;
+  1&family=Montserrat:wght@400;
+  500;
+  600;
+  700;
+  800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="./assets/ghs.css">
+</head>
 <body>
+<!-- Scroll thread: echoes the long stem of the GHS mark -->
+<div class="thread" aria-hidden="true"><i></i></div>
 
-<div class="alert-bar">
+<!-- Alert bar -->
+<div class="alert">
+  <div class="wrap">
     <p>Live better, everyday</p>
-    <div class="top-links">
-        <a href="./ContactUs.html" class="help-link">Need Help?</a>
-
-        <!-- The Expanding Search Bar -->
-        <form class="search-container" onsubmit="event.preventDefault();">
-            <input type="text" class="search-box" placeholder="Search..." aria-label="Search" />
-            <button type="button" class="search-icon" id="searchToggle" aria-label="Search">
-                <i class="fas fa-search"></i>
-            </button>
-        </form>
-    </div>
+    <nav aria-label="Utility">
+      <a href="./ContactUs.html">Need Help?</a>
+      <button type="button" class="sbtn" id="searchToggle" aria-label="Search"><i class="fas fa-search"></i><span class="lbl">Search...</span><kbd>Ctrl K</kbd></button>
+    </nav>
+  </div>
 </div>
 
-<!-- The Search Modal Overlay -->
-<div class="search-overlay" id="searchOverlay" aria-hidden="true">
-    <div class="search-modal">
-        <button class="search-close" id="searchClose" aria-label="Close search">
-            <i class="fas fa-times"></i>
-        </button>
-        <h3>Search Gear Health</h3>
-        <div class="search-input-wrap">
-            <i class="fas fa-search"></i>
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Try 'appointment', 'products', 'location'..."
-                autocomplete="off"
-            />
-        </div>
-        <ul class="search-results" id="searchResults">
-            <li class="search-hint">Start typing to search…</li>
-        </ul>
+<!-- Header -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Gear Health Systems home">
+      <img src="./Media/web/mark.png" alt="" width="231" height="236">
+      <span><b>Gear Health<br>Systems</b><small>Driving Quality Healthcare</small></span>
+    </a>
+    <div class="hdr-act">
+      <a class="pill o appt" href="Appointment.html">Request an Appointment <i class="fas fa-arrow-right"></i></a>
+      <button type="button" class="pill n burger" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
+  </div>
+</header>
+
+<!-- Full-screen menu -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Main navigation">
+  <div class="wrap top"><img src="./Media/web/mark.png" alt=""><button type="button" class="close" id="menuClose" aria-label="Close menu"><i class="fas fa-times"></i></button></div>
+  <div class="wrap body">
+    <nav aria-label="Main navigation"><ul id="menuList"><li><a href="index.html" style="transition-delay:0.15s">Home</a></li><li><a href="AboutUs.html" style="transition-delay:0.19s">About Us</a></li><li><a href="Locations.html" style="transition-delay:0.23s">Locations &amp;
+   Directions</a></li><li><a href="Services.html" style="transition-delay:0.27s">Departments &amp;
+   Services</a></li><li><a href="SelfHelp.html" style="transition-delay:0.31s">Self Help</a></li><li><a href="Products.html" style="transition-delay:0.35s" aria-current="page">Healthcare Products</a></li><li><a href="Appointment.html" style="transition-delay:0.39s">Request an Appointment</a></li><li><a href="HealthNews.html" style="transition-delay:0.43s">News &amp;
+   Health Library</a></li><li><a href="ContactUs.html" style="transition-delay:0.47s">Contact Us</a></li><li><a href="Problem.html" style="transition-delay:0.51s">Problem Statement</a></li><li><a href="Solutions.html" style="transition-delay:0.55s">Solutions</a></li></ul></nav>
+    <aside>
+      <p class="big">Live better, everyday</p>
+      <p>+254 (0)713 152 100</p>
+      <p>info@gearhealthsystem.com</p>
+    </aside>
+  </div>
 </div>
 
-    <header class="site-header">
-        <button type="button" class="menu-toggle" aria-expanded="true" aria-controls="site-navigation" hidden>Menu</button>
-      <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
-            <ul>
-              <li><a href="index.html">Home</a></li>
-              <li><a href="AboutUs.html">About Us</a></li>
-              <li><a href="Locations.html">Locations &amp; Directions</a></li>
-              <li><a href="Services.html">Departments &amp; Services</a></li>
-              <li><a href="Products.html" aria-current="page">Healthcare Products</a></li>
-              <li><a href="Appointment.html">Request an Appointment</a></li>
-              <li><a href="HealthNews.html">News &amp; Health Library</a></li>
-              <li><a href="ContactUs.html">Contact Us</a></li>
-              <li><a href="Problem.html">Problem Statement</a></li>
-              <li><a href="Solutions.html">Solutions</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- Hero -->
-    <section class="products-hero">
-        <h1 class="page-title">Our Healthcare Products</h1>
-        <p>Supplements, wellness essentials, devices and skincare — carefully selected for you and your family.</p>
-    </section>
-
-    <!-- Category Filter Tabs -->
-    <div class="category-tabs" id="categoryTabs">
-        <button class="active" data-filter="all">All Products</button>
-        <button data-filter="wellness">Wellness</button>
-        <button data-filter="devices">Devices</button>
-        <button data-filter="skincare">Skincare</button>
-        <button data-filter="supplements">Supplements</button>
+<main>
+  <section class="phero products-hero">
+    <img class="mark-bg" src="./Media/web/mark.png" alt="">
+    <div class="wrap">
+      <h1 class="page-title split"><span class="m"><span style="animation-delay:0.15s">Our</span></span> <span class="m"><span style="animation-delay:0.20s">Healthcare</span></span> <span class="m serif"><span style="animation-delay:0.37s">Products</span></span></h1>
+      <p class="lead">Supplements, wellness essentials, devices and skincare — carefully selected for you and your family.</p>
     </div>
+  </section>
 
-    <!-- Products Container -->
-    <div class="products-container" id="productsContainer">
-        <!-- Product cards injected by JS below -->
+  <div class="wrap">
+    <div class="tabsbar">
+      <div class="tabs category-tabs" id="categoryTabs" role="tablist" aria-label="Product categories">
+        <span class="ind" aria-hidden="true"></span>
+        <button class="active" data-filter="all" role="tab" aria-selected="true">All Products</button>
+        <button data-filter="wellness" role="tab" aria-selected="false">Wellness</button>
+        <button data-filter="devices" role="tab" aria-selected="false">Devices</button>
+        <button data-filter="skincare" role="tab" aria-selected="false">Skincare</button>
+        <button data-filter="supplements" role="tab" aria-selected="false">Supplements</button>
+      </div>
     </div>
+    <div class="products-container" id="productsContainer" aria-live="polite"></div>
 
-    <section class="ghs-panel app-promo" aria-labelledby="app-title">
-        <h2 id="app-title">Get the GSort app</h2>
+    <section class="promo ghs-panel app-promo rv" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">Get the <em>GSort</em> app</h2>
         <p>Browse health, wellness and personal care products from Gear Health Systems on Android.</p>
-        <div class="app-actions">
-            <a class="ghs-button" href="https://play.google.com/store/apps/details?id=com.gearhealthsystem.app.twa">Download on Google Play</a>
-            <button class="ghs-button" type="button" id="app-demo-toggle" aria-expanded="false" aria-controls="app-demo">Play app demo</button>
-        </div>
-        <div class="app-demo" id="app-demo"></div>
-        <template id="app-animation">
-            <img src="./Media/GSort%20App.gif" alt="Animated demonstration of the GSort app">
-        </template>
+      </div>
+      <div class="acts app-actions">
+        <a class="pill o ghs-button" href="https://play.google.com/store/apps/details?id=com.gearhealthsystem.app.twa" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Download on Google Play</a>
+        <button class="pill w ghs-button" type="button" id="app-demo-toggle" aria-expanded="false" aria-controls="app-demo">Play app demo</button>
+      </div>
+      <div class="demo app-demo" id="app-demo"><div></div></div>
     </section>
+  </div>
+  <div style="height:clamp(64px,9vw,120px)"></div>
+</main>
 
-    <footer class="footer">
-    <!-- Column 1: About -->
-    <div class="footer-section">
-        <h4>ABOUT GEAR HEALTH SYSTEMS.</h4>
-        <p>
-            Gear Health Systems is Disrupting Access Barriers to Quality Healthcare
-            in Africa.
-        </p>
-        <a href="./ContactUs.html" class="contact-button">Contact Us</a>
+<!-- Footer -->
+<footer class="ftr footer">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="rv">ABOUT GEAR HEALTH SYSTEMS.<span>Gear Health Systems is Disrupting Access Barriers to Quality Healthcare in Africa.</span></h2>
+      <a href="./ContactUs.html" class="bigbtn contact-button rv">Contact Us<i class="fas fa-arrow-right"></i></a>
     </div>
-
-    <!-- Column 2: Reach Out -->
-    <div class="footer-section">
+    <div class="cols">
+      <div class="rv">
         <h4>REACH OUT</h4>
-        <div class="contact-info">
-            <!-- Phone → Dialer -->
-            <a href="tel:+254713152100" class="contact-link">
-                <span class="icon"><i class="fas fa-phone"></i></span>
-                <span>+254 (0)713 152 100</span>
-            </a>
-
-            <!-- Email → Mail App -->
-            <a href="mailto:info@gearhealthsystem.com" class="contact-link">
-                <span class="icon"><i class="fas fa-envelope"></i></span>
-                <span>info@gearhealthsystem.com</span>
-            </a>
-
-            <!-- WhatsApp -->
-            <a href="https://wa.me/254713152100?text=Hello%20Gear%20Health%2C%20I%27d%20like%20to%20enquire%20about%20your%20services."
-               class="contact-link" target="_blank" rel="noopener">
-                <span class="icon whatsapp-icon"><i class="fab fa-whatsapp"></i></span>
-                <span>Chat on WhatsApp</span>
-            </a>
+        <a class="ci" href="tel:+254713152100"><i class="fas fa-phone"></i><span>+254 (0)713 152 100</span></a>
+        <a class="ci" href="mailto:info@gearhealthsystem.com"><i class="fas fa-envelope"></i><span>info@gearhealthsystem.com</span></a>
+        <div class="soc">
+          <a href="https://x.com/GearHealthSys" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://ke.linkedin.com/company/gear-health" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/gearhealthsys/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/GearHealthSys#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/channel/UCQjUg2zZ-jx1KfQMcDkmr7w" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
-
-        <div class="social-icons">
-            <a href="https://x.com/GearHealthSys" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://ke.linkedin.com/company/gear-health" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://www.instagram.com/gearhealthsys/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.facebook.com/GearHealthSys#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.youtube.com/channel/UCQjUg2zZ-jx1KfQMcDkmr7w" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        </div>
-    </div>
-
-    <!-- Column 3: Navigate -->
-    <div class="footer-section">
+      </div>
+      <div class="rv">
         <h4>NAVIGATE</h4>
         <ul>
-            <li><a href="./AboutUs.html">About Us</a></li>
-            <li><a href="./Locations.html">Locations & Directions</a></li>
-            <li><a href="./Services.html">Departments & Services</a></li>
-            <li><a href="./SelfHelp.html">Self Help</a></li>
-            <li><a href="./Products.html">Our Products</a></li>
-            <li><a href="./Appointment.html">Request an Appointment</a></li>
-            <li><a href="./HealthNews.html">News & Health Library</a></li>
-            <li><a href="./ContactUs.html">Contact Us</a></li>
+          <li><a href="./AboutUs.html">About Us</a></li>
+          <li><a href="./Locations.html">Locations &amp;
+   Directions</a></li>
+          <li><a href="./Services.html">Departments &amp;
+   Services</a></li>
+          <li><a href="./SelfHelp.html">Self Help</a></li>
+          <li><a href="./Products.html">Our Products</a></li>
+          <li><a href="./Appointment.html">Request an Appointment</a></li>
+          <li><a href="./HealthNews.html">News &amp;
+   Health Library</a></li>
+          <li><a href="./ContactUs.html">Contact Us</a></li>
         </ul>
+      </div>
     </div>
+    <p class="giant" aria-hidden="true">Gear Health Systems</p>
+  </div>
 </footer>
+
+<!-- Search overlay -->
+<div class="so search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="sm search-modal" role="dialog" aria-label="Search Gear Health">
+    <button class="x search-close" id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
+    <h3>Search Gear Health</h3>
+    <div class="si"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Try 'appointment', 'products', 'location'..." autocomplete="off"></div>
+    <ul class="sr search-results" id="searchResults"><li class="search-hint">Start typing to search…</li></ul>
+  </div>
+</div>
+
+<script src="./assets/ghs.js"></script>
 </body>
 </html>
 
-
 <script>
-        /* ============================================================
-   SITE SEARCH
-   ============================================================ */
-(function () {
-    // ---- 1. Site Index: everything searchable ----
-    // Add entries as your site grows. Keywords help match synonyms.
-    const siteIndex = [
-        { title: "Self Help", url: "./SelfHelp.html", description: "BMI, walking pace and pulse rate calculators", keywords: "bmi calculator self help weight pulse walking fitness" },
-        {
-            title: "Home",
-            url: "./index.html",
-            description: "Welcome to Gear Health Systems",
-            keywords: "home start landing welcome gear health"
-        },
-        {
-            title: "About Us",
-            url: "./AboutUs.html",
-            description: "Our mission, vision and core values",
-            keywords: "about mission vision values partners diversity commitment respect"
-        },
-        {
-            title: "Locations & Directions",
-            url: "./Locations.html",
-            description: "Marsabit Plaza, Ngong Road, Nairobi",
-            keywords: "location directions map address office marsabit plaza ngong nairobi visit"
-        },
-        {
-            title: "Departments & Services",
-            url: "./Services.html",
-            description: "Healthcare services we offer",
-            keywords: "services departments treatment care what we offer"
-        },
-        {
-            title: "Healthcare Products",
-            url: "./Products.html",
-            description: "Wellness, devices, skincare and supplements",
-            keywords: "products buy shop wellness devices skincare supplements health"
-        },
-        {
-            title: "Request an Appointment",
-            url: "./Appointment.html",
-            description: "Book or review an appointment",
-            keywords: "appointment booking book schedule review contact form"
-        },
-        {
-            title: "News & Health Library",
-            url: "./HealthNews.html",
-            description: "Latest health news and articles",
-            keywords: "news health library articles blog tips updates"
-        },
-        {
-            title: "Contact Us",
-            url: "./ContactUs.html",
-            description: "Get in touch with our team",
-            keywords: "contact email phone call whatsapp help support"
-        }
-    ];
+{
+const WHATSAPP_NUMBER = "254713152100";
 
-    // ---- 2. DOM refs ----
-    const toggle  = document.getElementById('searchToggle');
-    const overlay = document.getElementById('searchOverlay');
-    const input   = document.getElementById('searchInput');
-    const results = document.getElementById('searchResults');
-    const closeBtn = document.getElementById('searchClose');
-
-    if (!toggle || !overlay) return;
-
-    // ---- 3. Open / close ----
-    function openSearch() {
-        overlay.classList.add('open');
-        overlay.setAttribute('aria-hidden', 'false');
-        setTimeout(() => input.focus(), 100);
-    }
-    function closeSearch() {
-        overlay.classList.remove('open');
-        overlay.setAttribute('aria-hidden', 'true');
-        input.value = '';
-        results.innerHTML = '<li class="search-hint">Start typing to search…</li>';
-    }
-
-    toggle.addEventListener('click', openSearch);
-    closeBtn.addEventListener('click', closeSearch);
-
-    overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeSearch();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeSearch();
-        // Optional: Ctrl/Cmd+K opens search
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            openSearch();
-        }
-    });
-
-    // ---- 4. Search logic ----
-    function search(query) {
-        const q = query.trim().toLowerCase();
-        if (!q) return [];
-
-        return siteIndex
-            .map(page => {
-                const haystack = (page.title + ' ' + page.description + ' ' + page.keywords).toLowerCase();
-                // Score: title match > keyword match > description match
-                let score = 0;
-                if (page.title.toLowerCase().includes(q)) score += 3;
-                if (page.keywords.toLowerCase().includes(q)) score += 2;
-                if (page.description.toLowerCase().includes(q)) score += 1;
-                return { ...page, score };
-            })
-            .filter(p => p.score > 0)
-            .sort((a, b) => b.score - a.score);
-    }
-
-    // ---- 5. Render results ----
-    function renderResults(matches, query) {
-        if (!query.trim()) {
-            results.innerHTML = '<li class="search-hint">Start typing to search…</li>';
-            return;
-        }
-        if (matches.length === 0) {
-            results.textContent = "No results for " + query;
-            return;
-        }
-        results.innerHTML = matches.map(page => `
-            <li>
-                <a href="${page.url}">
-                    <i class="fas fa-file-alt result-icon"></i>
-                    <div>
-                        <span class="result-title">${page.title}</span>
-                        <span class="result-desc">${page.description}</span>
-                    </div>
-                </a>
-            </li>
-        `).join('');
-    }
-
-    // ---- 6. Debounced input ----
-    let debounce;
-    input.addEventListener('input', (e) => {
-        clearTimeout(debounce);
-        const q = e.target.value;
-        debounce = setTimeout(() => {
-            renderResults(search(q), q);
-        }, 150);
-    });
-})();
-
-        const WHATSAPP_NUMBER = "254713152100";
-
-        // PRODUCT DATA
-        //For now typed but ideally should be fetched from a database
-        const products = [
+// PRODUCT DATA — for now typed here, ideally fetched from a database
+const products = [
             {
-              //1. Men's Products
                 category: "Wellness",
                 title: "Jabali Wellness Essential Check up",
                 description: "Check up for blood pressure, BMI, body composition, routine tests for kidney, liver and lipids",
                 price: "Ksh 3,890.00",
-                image: "./Media/Products/Jabali_Wellness_Club_Essential_Checkups.jpeg"
+                image: "./Media/web/products/Jabali-Wellness-Club-Essential-Checkups.jpg"
             },
             {
                 category: "Wellness",
                 title: "Jabali Wellness Club Over 40",
                 description: "Wellness customized for men over 40 years. Includes screening for prostate and colon cancer and nutritional assessment.",
                 price: "Ksh 9,990.00",
-                image: "./Media/Products/Jabali_Wellness_Club_Over_40.jpeg"
+                image: "./Media/web/products/Jabali-Wellness-Club-Over-40.jpg"
             },
             {
                 category: "Wellness",
                 title: "Jabali Wellness Club Under 40",
                 description: "Check up for blood pressure, BMI, body composition, routine tests for kidney, liver and lipids profile.",
                 price: "Ksh 6,790.00",
-                image: "./Media/Products/Jabali_Wellness_Club_Under_40.jpeg"
+                image: "./Media/web/products/Jabali-Wellness-Club-Under-40.jpg"
             },
-            //2. Women's Products
             {
                 category: "Wellness",
                 title: "Waridi Wellness Essential Check up",
                 description: "Check up for blood pressure, BMI, body composition, routine tests for kidney, liver and screening for cancers.",
                 price: "Ksh 3,890.00",
-                image: "./Media/Products/Waridi_Wellness_Club_Essential_Checkups.jpeg"
+                image: "./Media/web/products/Waridi-Wellness-Club-Essential-Checkups.jpg"
             },
              {
                 category: "Wellness",
                 title: "Waridi Wellness Club Over 40",
                 description: "Check up for blood pressure, BMI, body composition, routine tests for kidney, liver, lipids, calcium, thyroid and screening for breast and cervical cancer.",
                 price: "Ksh 11,800.00",
-                image: "./Media/Products/Waridi_Wellness_Club_Over_40.jpeg"
+                image: "./Media/web/products/Waridi-Wellness-Club-Over-40.jpg"
             }, {
                 category: "Wellness",
                 title: "Waridi Wellness Club Under 40",
                 description: "Wellness customized for women with screening for breast and cervical cancer. Includes skin care and weight management consult.",
                 price: "Ksh 6,790.00",
-                image: "./Media/Products/Waridi_Wellness_Club_Under_40.jpeg"
+                image: "./Media/web/products/Waridi-Wellness-Club-Under-40.jpg"
             },
-            //3. Children's Products
             {
                 category: "Wellness",
                 title: "Neema Healthy Future Club",
                 description: "Check up 6 to 17 Yr old. Includes body composition, cholesterol, growth assessment, vaccination and mental health support for teenagers.",
                 price: "Ksh 7,685.00",
-                image: "./Media/Products/Neema_Healthy_Future_Club.jpeg"
+                image: "./Media/web/products/Neema-Healthy-Future-Club.jpg"
             },
-            //4. Medical Devices
             {
                 category: "Devices",
                 title: "Digital Thermometer",
                 description: "Fast, accurate body temperature readings in under 10 seconds.",
                 price: "KSh 500",
-                image: "./Media/Products/Digital Thermometer.jpeg"
+                image: "./Media/web/products/Digital-Thermometer.jpg"
             },
             {
                 category: "Devices",
                 title: "Blood Pressure Monitor",
                 description: "Automatic upper-arm BP monitor with memory storage.",
                 price: "KSh 4,500",
-                image: "./Media/Products/Blood_Pressure_Monitor.jpeg"
+                image: "./Media/web/products/Blood-Pressure-Monitor.jpg"
             },
             {
                 category: "Devices",
                 title: "Oncall Plus Glucometer",
                 description: "Automatic monitoring blood glucose level.",
                 price: "Ksh 3,500.00",
-                image: "./Media/Products/Blood_Glucose_Meter.jpeg"
+                image: "./Media/web/products/Blood-Glucose-Meter.jpg"
             },
             {
                 category: "Devices",
                 title: "Infrared Thermometer",
                 description: "Checking body temperature without physical contact.",
                 price: "Ksh 1,800",
-                image: "./Media/Products/InfraRed_Thermometer.jpeg"
+                image: "./Media/web/products/InfraRed-Thermometer.jpg"
             },
             {
                 category: "Devices",
                 title: "Fingertip Pulse Oximeter",
                 description: "Checking oxygen saturation in blood.",
                 price: "Ksh 1,800",
-                image: "./Media/Products/Fingertip Pulse Oximeter.jpeg"
+                image: "./Media/web/products/Fingertip-Pulse-Oximeter.jpg"
             },
-            //5. Skincare Products
             {
                 category: "Skincare",
                 title: "Cerave Smoothing Cream 340g",
                 description: "Hydrating lotion for dry and sensitive skin. Dermatologist tested.",
                 price: "Ksh 3,500.00",
-                image: "./Media/Products/Cerave Soothing Cream 340g.jpeg"
+                image: "./Media/web/products/Cerave-Soothing-Cream-340g.jpg"
             },
             {
                 category: "Skincare",
                 title: "Cerave Foaming Cleanser Small",
                 description: "Facial cleanser for all skin types, 236ml",
                 price: "KSh 1,999.00",
-                image: "./Media/Products/Cerave_Foaming_Cleanser_8Oz.jpeg"
+                image: "./Media/web/products/Cerave-Foaming-Cleanser-8Oz.jpg"
             },
             {
                 category: "Skincare",
                 title: "Cerave Foaming Cleanser Big",
                 description: "Facial cleanser for all skin types, 473ml.",
                 price: "KSh 2,999.00",
-                image: "./Media/Products/Cerave_Foaming_Cleanser_16Oz.jpeg"
+                image: "./Media/web/products/Cerave-Foaming-Cleanser-16Oz.jpg"
             },
              {
                 category: "Skincare",
                 title: "Cerave Hydrating Cleanser Small",
                 description: "Hydrating facial cleanser for all skin types, 236ml.",
                 price: "KSh 1,600",
-                image: "./Media/Products/Cerave_Hydrating_Cleanser_8Oz.jpeg.jpeg"
+                image: "./Media/web/products/Cerave-Hydrating-Cleanser-8Oz.jpg"
             },
              {
                 category: "Skincare",
                 title: "Cerave Hydrating Cleanser Big",
                 description: "Hydrating facial cleanser for all skin types, 473ml.",
                 price: "KSh 2,999.00",
-                image: "./Media/Products/Cerave_Hydrating_Cleanser_16Oz.jpeg.jpeg"
+                image: "./Media/web/products/Cerave-Hydrating-Cleanser-16Oz.jpg"
             },
              {
                 category: "Skincare",
                 title: "Advanced Snail Essence",
                 description: "Cosrx Advanced Snail 96 Mucin Power Essence 100ml, facial care for everyday use.",
                 price: "Ksh 3,600.00",
-                image: "./Media/Products/Advanced_Snail_Essence.jpeg"
+                image: "./Media/web/products/Advanced-Snail-Essence.jpg"
             },
              {
                 category: "Skincare",
                 title: "All-in-One Advanced Snail Essence",
                 description: "Cosrx Advanced Snail 92 All-in-one Cream 100g, facial care for everyday use.",
                 price: "Ksh 3,999.00",
-                image: "./Media/Products/Advanced_Snail_Essence.jpeg"
+                image: "./Media/web/products/Advanced-Snail-Essence.jpg"
             },
              {
                 category: "Skincare",
                 title: "La Roche Posay Effaclar Foam Cleanser Small",
                 description: "Foam Cleanser (50ml) for acne-prone and oily skin cleanser.",
                 price: "Ksh 999.00",
-                image: "./Media/Products/La_Roche_Posay_Foaming_Gel 50ml.jpeg"
+                image: "./Media/web/products/La-Roche-Posay-Foaming-Gel-50ml.jpg"
             },
              {
                 category: "Skincare",
                 title: "La Roche Posay Effaclar Foam Cleanser Big",
                 description: "Foam Cleanser (400ml)acne-prone and oily skin cleanser.",
                 price: "Ksh 3,100.00",
-                image: "./Media/Products/La_Roche_Posay_Foaming_Gel 400ml.jpeg"
+                image: "./Media/web/products/La-Roche-Posay-Foaming-Gel-400ml.jpg"
             },
              {
                 category: "Skincare",
                 title: "La Roche Posay Effaclar H ISO Biome Cleanser Small",
                 description: "Biome cleanser for acne-prone and oily skin care.",
                 price: "Ksh 3,000.00",
-                image: "./Media/Products/La_Roche_Posay_Hydrating_Cream 100g.jpeg"
+                image: "./Media/web/products/La-Roche-Posay-Hydrating-Cream-100g.jpg"
             },
              {
                 category: "Skincare",
                 title: "La Roche Posay Effaclar H ISO Biome Cleanser Big",
                 description: "Biome cleanser for acne-prone and oily skin care.",
                 price: "KSh 3,200",
-                image: "./Media/Products/La_Roche_Posay_Hydrating_Cream 200ml.jpeg"
+                image: "./Media/web/products/La-Roche-Posay-Hydrating-Cream-200ml.jpg"
             },
              {
                 category: "Skincare",
@@ -491,10 +326,10 @@
                 description: "Routine skin care for acne-prone skin with a Cleanser, Moisturiser and Sunscreen.",
                 price: "Ksh 3,900.00",
                 gallery: [
-                    "./Media/Products/Skincare_Package.jpeg",
-                    "./Media/Products/Skincare_Cleanser.jpeg",
-                    "./Media/Products/Skincare_Moisturiser.jpeg",
-                    "./Media/Products/Skincare_Sunscreen.jpeg"
+                    "./Media/web/products/Skincare-Package.jpg",
+                    "./Media/web/products/Skincare-Cleanser.jpg",
+                    "./Media/web/products/Skincare-Moisturiser.jpg",
+                    "./Media/web/products/Skincare-Sunscreen.jpg"
                 ]
             },
             {
@@ -513,594 +348,457 @@
             }
         ];
 
-        // ============================================================
-        // RENDER LOGIC
-        // ============================================================
-        const container = document.getElementById('productsContainer');
-        const tabs = document.querySelectorAll('#categoryTabs button');
+const esc = GHS.esc;
+const container = document.getElementById('productsContainer');
+const tabs = [...document.querySelectorAll('#categoryTabs button')];
+const ind = document.querySelector('#categoryTabs .ind');
 
-        function buildWhatsAppLink(product) {
-            const message = `Hi Gear Health Systems, I'm interested in buying:%0A%0A*${encodeURIComponent(product.title)}*%0APrice: ${encodeURIComponent(product.price)}%0A%0APlease share purchase details.`;
-            return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-        }
+function buildWhatsAppLink(product) {
+  const message = `Hi Gear Health Systems, I'm interested in buying:%0A%0A*${encodeURIComponent(product.title)}*%0APrice: ${encodeURIComponent(product.price)}%0A%0APlease share purchase details.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+}
 
-        function renderProducts(filter = "all") {
-            container.innerHTML = "";
+function imageHTML(p) {
+  if (p.gallery && p.gallery.length > 1) {
+    return `<div class="car" data-carousel>
+      <div class="tr" data-track>${p.gallery.map((src, i) => `<img src="${esc(src)}" alt="${esc(p.title)} ${i + 1} of ${p.gallery.length}" loading="lazy" draggable="false">`).join('')}</div>
+      <button class="ar prev" data-prev aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+      <button class="ar next" data-next aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+      <div class="dots">${p.gallery.map((_, i) => `<button class="${i ? '' : 'active'}" data-index="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('')}</div>
+    </div>`;
+  }
+  const src = p.image || (p.gallery && p.gallery[0]) || '';
+  return `<div class="pi"><img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy"></div>`;
+}
 
-            // Group products by category
-            const grouped = products.reduce((acc, p) => {
-                if (!acc[p.category]) acc[p.category] = [];
-                acc[p.category].push(p);
-                return acc;
-            }, {});
+function card(p, i) {
+  return `<article class="pc product-card" style="animation-delay:${Math.min(i, 8) * 0.06}s">
+    ${imageHTML(p)}
+    <div class="pb product-body">
+      <h3 class="product-title">${esc(p.title)}</h3>
+      <p class="pd product-description">${esc(p.description)}</p>
+      <p class="pp product-price">${esc(p.price)}</p>
+      <a href="${buildWhatsAppLink(p)}" target="_blank" rel="noopener" class="pill n buy-btn"><i class="fab fa-whatsapp"></i> Buy on WhatsApp</a>
+    </div>
+  </article>`;
+}
 
-            const categoriesToRender = filter === "all"
-                ? Object.keys(grouped)
-                : [filter.charAt(0).toUpperCase() + filter.slice(1).toLowerCase()];
+function renderProducts(filter = 'all') {
+  const grouped = products.reduce((acc, p) => ((acc[p.category] ||= []).push(p), acc), {});
+  const cats = filter === 'all' ? Object.keys(grouped) : [filter.charAt(0).toUpperCase() + filter.slice(1).toLowerCase()];
+  container.innerHTML = cats.filter(c => grouped[c]).map(c =>
+    (filter === 'all' ? `<h2 class="cat-h category-heading">${esc(c)}</h2>` : '') +
+    `<div class="pgrid products-grid">${grouped[c].map(card).join('')}</div>`).join('');
+  initCarousels();
+}
 
-            categoriesToRender.forEach(cat => {
-                const items = grouped[cat];
-                if (!items) return;
+function initCarousels() {
+  container.querySelectorAll('[data-carousel]').forEach(car => {
+    const track = car.querySelector('[data-track]');
+    const dots = [...car.querySelectorAll('.dots button')];
+    const total = dots.length;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const goTo = i => track.scrollTo({ left: ((i + total) % total) * track.clientWidth });
+    car.querySelector('[data-prev]').addEventListener('click', () => goTo(current() - 1));
+    car.querySelector('[data-next]').addEventListener('click', () => goTo(current() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+    track.addEventListener('scroll', () => { const c = current(); dots.forEach((d, i) => d.classList.toggle('active', i === c)); }, { passive: true });
+    car.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+    });
+  });
+}
 
-                // Category heading (only for "All" view)
-                if (filter === "all") {
-                    const heading = document.createElement('h2');
-                    heading.className = 'category-heading';
-                    heading.textContent = cat;
-                    container.appendChild(heading);
-                }
+function moveIndicator(btn) {
+  ind.style.width = btn.offsetWidth + 'px';
+  ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+}
 
-                const grid = document.createElement('div');
-                grid.className = 'products-grid';
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', t === tab); });
+  moveIndicator(tab);
+  tab.scrollIntoView({ block: 'nearest', inline: 'center' });
+  renderProducts(tab.dataset.filter);
+  const top = container.getBoundingClientRect().top + scrollY - 190;
+  if (scrollY > top) scrollTo({ top, behavior: GHS.reduce ? 'auto' : 'smooth' });
+}));
+addEventListener('resize', () => moveIndicator(document.querySelector('#categoryTabs .active')));
+document.fonts && document.fonts.ready.then(() => moveIndicator(document.querySelector('#categoryTabs .active')));
+moveIndicator(tabs[0]);
+renderProducts('all');
 
-                items.forEach(product => {
-                    const card = document.createElement('div');
-                    card.className = 'product-card';
-
-                    // ---- Build the image area (carousel or single) ----
-                    let imageHTML = '';
-                    if (product.gallery && product.gallery.length > 1) {
-                        const slides = product.gallery.map(src => `
-                            <div class="carousel-slide">
-                                <img src="${src}" alt="${product.title}" loading="lazy" draggable="false">
-                            </div>
-                        `).join('');
-
-                        const dots = product.gallery.map((_, i) => `
-                            <button class="carousel-dot ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="Go to slide ${i + 1}"></button>
-                        `).join('');
-
-                        imageHTML = `
-                            <div class="product-carousel" data-carousel>
-                                <div class="carousel-track" data-track>${slides}</div>
-                                <button class="carousel-arrow prev" data-prev aria-label="Previous image">
-                                    <i class="fas fa-chevron-left"></i>
-                                </button>
-                                <button class="carousel-arrow next" data-next aria-label="Next image">
-                                    <i class="fas fa-chevron-right"></i>
-                                </button>
-                                <div class="carousel-dots" data-dots>${dots}</div>
-                            </div>
-                        `;
-                    } else {
-                        const src = product.image || (product.gallery && product.gallery[0]) || '';
-                        imageHTML = `
-                            <div class="product-image">
-                                <img src="${src}" alt="${product.title}" loading="lazy">
-                            </div>
-                        `;
-                    }
-
-                    card.innerHTML = `
-                        ${imageHTML}
-                        <div class="product-body">
-                            <h3 class="product-title">${product.title}</h3>
-                            <p class="product-description">${product.description}</p>
-                            <p class="product-price">${product.price}</p>
-                            <a href="${buildWhatsAppLink(product)}" target="_blank" rel="noopener" class="buy-btn">
-                                <i class="fab fa-whatsapp"></i> Buy on WhatsApp
-                            </a>
-                        </div>
-                    `;
-
-                    grid.appendChild(card);
-                });
-
-                container.appendChild(grid);
-            });
-        }
-
-        // Tab click handler
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                renderProducts(tab.dataset.filter);
-            });
-        });
-
-       //allow carousel and to render all products as a slide
-       function initCarousels() {
-          document.querySelectorAll('[data-carousel]').forEach(carousel => {
-              const track = carousel.querySelector('[data-track]');
-              const dots  = carousel.querySelectorAll('[data-dots] .carousel-dot');
-              const prev  = carousel.querySelector('[data-prev]');
-              const next  = carousel.querySelector('[data-next]');
-              const total = track.children.length;
-              let index = 0;
-
-              function goTo(i) {
-                  index = (i + total) % total; // wrap around
-                  track.style.transform = `translateX(-${index * 100}%)`;
-                  dots.forEach((d, di) => d.classList.toggle('active', di === index));
-              }
-
-              prev.addEventListener('click', e => { e.stopPropagation(); goTo(index - 1); });
-              next.addEventListener('click', e => { e.stopPropagation(); goTo(index + 1); });
-
-              dots.forEach(dot => {
-                  dot.addEventListener('click', e => {
-                      e.stopPropagation();
-                      goTo(parseInt(dot.dataset.index, 10));
-                  });
-              });
-
-              // ---- Touch swipe support ----
-              let startX = 0;
-              let isDragging = false;
-
-              carousel.addEventListener('touchstart', e => {
-                  startX = e.touches[0].clientX;
-                  isDragging = true;
-              }, { passive: true });
-
-              carousel.addEventListener('touchend', e => {
-                  if (!isDragging) return;
-                  isDragging = false;
-                  const diff = e.changedTouches[0].clientX - startX;
-                  if (Math.abs(diff) > 40) {
-                      goTo(diff < 0 ? index + 1 : index - 1);
-                  }
-              });
-          });
-      }
-
-      // Hook into renderProducts so carousels re-init after filter clicks
-      const _originalRender = renderProducts;
-      renderProducts = function(filter) {
-          _originalRender(filter);
-          initCarousels();
-      };
-      renderProducts('all');
+/* App demo */
+const demoButton = document.getElementById('app-demo-toggle');
+const demo = document.getElementById('app-demo');
+demoButton.addEventListener('click', () => {
+  const playing = demoButton.getAttribute('aria-expanded') === 'true';
+  if (!playing) demo.firstElementChild.innerHTML = '<img src="./Media/web/GSort-App.gif" alt="Animated demonstration of the GSort app">';
+  demo.classList.toggle('open', !playing);
+  demoButton.setAttribute('aria-expanded', String(!playing));
+  demoButton.textContent = playing ? 'Play app demo' : 'Stop app demo';
+  if (playing) setTimeout(() => { if (demoButton.getAttribute('aria-expanded') === 'false') demo.firstElementChild.innerHTML = ''; }, 800);
+});
+}
 </script>
 
 <style>
-        :root {
+/* Category tabs with sliding indicator */
+.tabsbar
 
+{position:sticky;
+  top:90px;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  padding:18px 0;
+  pointer-events:none
+}
+.tabs
 
+{position:relative;
+  display:flex;
+  gap:4px;
+  padding:6px;
+  border-radius:99px;
+  background:rgb(255 255 255/.9);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 16px 40px -24px rgb(30 49 72/.6),inset 0 0 0 1px var(--line);
+  overflow-x:auto;
+  max-width:100%;
+  scrollbar-width:none;
+  pointer-events:auto
+}
+.tabs::-webkit-scrollbar
 
+{display:none
+}
+.tabs button
 
+{position:relative;
+  z-index:1;
+  flex:none;
+  border:0;
+  background:none;
+  font:600 14px var(--sans);
+  color:var(--navy);
+  min-height:44px;
+  padding:0 20px;
+  border-radius:99px;
+  cursor:pointer;
+  transition:color .4s
+}
+.tabs button.active
 
+{color:#fff
+}
+.tabs .ind
 
-            --whatsapp-green: var(--dark-blue);
-        }
+{position:absolute;
+  top:6px;
+  bottom:6px;
+  left:0;
+  border-radius:99px;
+  background:var(--navy);
+  transition:transform .6s var(--ease),width .6s var(--ease)
+}
+/* Grid */
+.cat-h
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+{display:flex;
+  align-items:baseline;
+  gap:16px;
+  margin:clamp(40px,6vw,72px) 0 24px;
+  font-family:var(--sans-serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(36px,4.4vw,60px);
+  line-height:1
+}
+.cat-h:first-child
 
-        body {
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--dark-text);
-            background-color: var(--light-gray);
-        }
+{margin-top:12px
+}
+.cat-h small
 
-        a { color: var(--dark-blue); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+{font:600 14px var(--sans);
+  color:var(--orange)
+}
+.pgrid
 
-        /* ====== Header & Navigation ====== */
-        .alert-bar {
-            background-color: var(--dark-blue);
-            color: var(--white);
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-        .alert-bar a { color: var(--white); margin-left: 15px; }
+{display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));
+  gap:clamp(14px,1.6vw,22px)
+}
+.pc
 
-        .site-header {
-            background-color: var(--white);
-            box-shadow: 0 2px 5px rgba(30, 49, 72,0.1);
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+{display:flex;
+  flex-direction:column;
+  border-radius:24px;
+  background:#fff;
+  box-shadow:inset 0 0 0 1px var(--line);
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(24px);
+  animation:pin .8s var(--ease) forwards;
+  transition:box-shadow .5s,transform .6s var(--ease)
+}
+.pc:hover
 
-        .main-nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
+{box-shadow:inset 0 0 0 1px var(--line),0 30px 50px -34px rgb(30 49 72/.5)
+}
+@keyframes pin
 
-        .main-nav a {
-            font-weight: 500;
-            padding: 5px 0;
-            position: relative;
-            color: var(--dark-text);
-            transition: color 0.3s;
-        }
-        .main-nav a::after {
-            content: "";
-            position: absolute;
-            left: 0; bottom: 0;
-            width: 0; height: 2px;
-            background-color: var(--primary-orange);
-            transition: width 0.3s ease;
-        }
-        .main-nav a:hover { color: var(--dark-blue); }
-        .main-nav a:hover::after { width: 100%; }
+{to
 
-        /* ====== Page Hero ====== */
-        .products-hero {
-            text-align: center;
-            padding: 4rem 2rem 2rem;
-            background: linear-gradient(to right, var(--medium-gray), var(--white));
-        }
-        .products-hero h1 {
-            font-size: 2.75rem;
-            color: var(--dark-blue);
-            margin-bottom: 0.75rem;
-        }
-        .products-hero p {
-            font-size: 1.1rem;
-            color: var(--dark-blue);
-            max-width: 650px;
-            margin: 0 auto;
-        }
-                /* ====== Product Image Carousel ====== */
-        .product-carousel {
-            position: relative;
-            width: 100%;
-            height: 220px;
-            background: var(--medium-gray);
-            overflow: hidden;
-        }
+{opacity:1;
+  transform:none
+}
+}
+.pc .pi
 
-        .carousel-track {
-            display: flex;
-            height: 100%;
-            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-            will-change: transform;
-        }
+{position:relative;
+  aspect-ratio:1;
+  background:var(--paper);
+  overflow:hidden
+}
+.pc .pi>img
 
-        .carousel-slide {
-            flex: 0 0 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+{width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1.2s var(--ease)
+}
+.pc:hover .pi>img
 
-        .carousel-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
+{transform:scale(1.06)
+}
+.pc .pb
 
-        /* Arrows */
-        .carousel-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.85);
-            color: var(--dark-blue);
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            box-shadow: 0 2px 8px rgba(30, 49, 72, 0.15);
-            opacity: 0;
-            transition: opacity 0.25s, background 0.25s, color 0.25s;
-            z-index: 2;
-        }
+{padding:20px 22px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1
+}
+.pc h3
 
-        .product-card:hover .carousel-arrow {
-            opacity: 1;
-        }
+{margin:0;
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  line-height:1.25
+}
+.pc .pd
 
-        .carousel-arrow:hover {
-            background: var(--primary-orange);
-            color: var(--white);
-        }
+{margin:0;
+  font-size:15px;
+  opacity:.75;
+  flex:1
+}
+.pc .pp
 
-        .carousel-arrow.prev { left: 10px; }
-        .carousel-arrow.next { right: 10px; }
+{margin:8px 0 6px;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--orange)
+}
+.pc .buy-btn
 
-        /* Dots */
-        .carousel-dots {
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 6px;
-            z-index: 2;
-        }
+{justify-content:center;
+  width:100%
+}
+.pc .buy-btn .fa-whatsapp
 
-        .carousel-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.55);
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            transition: background 0.25s, transform 0.25s;
-        }
+{font-size:18px
+}
+/* Gallery carousel (native scroll-snap) */
+.car
 
-        .carousel-dot:hover {
-            background: rgba(255, 255, 255, 0.85);
-        }
+{position:relative;
+  aspect-ratio:1;
+  background:var(--paper)
+}
+.car .tr
 
-        .carousel-dot.active {
-            background: var(--primary-orange);
-            transform: scale(1.25);
-        }
+{display:flex;
+  height:100%;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  scroll-behavior:smooth
+}
+.car .tr::-webkit-scrollbar
 
-        /* Show arrows on mobile always (no hover) */
-        @media (hover: none) {
-            .carousel-arrow { opacity: 1; }
-        }
+{display:none
+}
+.car .tr img
 
-        /* ====== Category Filter Tabs ====== */
-        .category-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            padding: 2rem 1rem 1rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+{flex:0 0 100%;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  scroll-snap-align:start
+}
+.car .ar
 
-        .category-tabs button {
-            background: var(--white);
-            border: 2px solid var(--medium-gray);
-            color: var(--dark-blue);
-            padding: 10px 22px;
-            border-radius: 30px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
+{position:absolute;
+  top:50%;
+  translate:0 -50%;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:0;
+  background:rgb(255 255 255/.9);
+  color:var(--navy);
+  cursor:pointer;
+  opacity:0;
+  transition:opacity .3s,background .3s
+}
+.car:hover .ar,.car .ar:focus-visible
 
-        .category-tabs button:hover {
-            border-color: var(--primary-orange);
-            color: var(--dark-blue);
-        }
+{opacity:1
+}
+.car .ar:hover
 
-        .category-tabs button.active {
-            background: var(--primary-orange);
-            border-color: var(--primary-orange);
-            color: var(--white);
-        }
+{background:var(--orange);
+  color:#fff
+}
+.car .prev
 
-        /* ====== Products Grid ====== */
-        .products-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
+{left:10px
+}.car .next
 
-        .category-heading {
-            font-size: 1.75rem;
-            color: var(--dark-blue);
-            margin: 2.5rem 0 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--primary-orange);
-            display: inline-block;
-        }
+{right:10px
+}
+.car .dots
 
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
+{position:absolute;
+  bottom:12px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  gap:6px
+}
+.car .dots button
 
-        /* ====== Product Card ====== */
-        .product-card {
-            background: var(--white);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(30, 49, 72,0.06);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
+{width:8px;
+  height:8px;
+  padding:0;
+  border:0;
+  border-radius:99px;
+  background:rgb(30 49 72/.3);
+  cursor:pointer;
+  transition:width .4s var(--ease),background .4s
+}
+.car .dots button.active
 
-        .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(30, 49, 72,0.12);
-        }
+{width:24px;
+  background:var(--orange)
+}
+@media(hover:none)
 
-        .product-image {
-            width: 100%;
-            height: 220px;
-            background: var(--medium-gray);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
+{.car .ar
 
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
+{opacity:1
+}
+}
+/* App promo */
+.promo
 
-        .product-card:hover .product-image img {
-            transform: scale(1.05);
-        }
+{margin-top:clamp(64px,9vw,120px);
+  background:var(--navy);
+  color:#fff;
+  border-radius:40px;
+  padding:clamp(36px,6vw,80px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:32px;
+  align-items:center;
+  position:relative;
+  overflow:hidden
+}
+.promo>*
 
-        .product-body {
-            padding: 1.25rem 1.25rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
+{position:relative;
+  z-index:1
+}
+.promo h2
 
-        .product-title {
-            font-size: 1.15rem;
-            color: var(--dark-blue);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
+{margin:0 0 12px;
+  font-size:clamp(34px,4.4vw,60px);
+  font-weight:800;
+  letter-spacing:-.04em;
+  line-height:1
+}
+.promo h2 em
 
-        .product-description {
-            font-size: 0.9rem;
-            color: var(--dark-blue);
-            margin-bottom: 1rem;
-            flex: 1;
-        }
+{font-family:var(--sans-serif);
+  font-weight:400;
+  color:var(--orange)
+}
+.promo p
 
-        .product-price {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--dark-blue);
-            margin-bottom: 1rem;
-        }
+{margin:0;
+  max-width:46ch;
+  font-size:clamp(16px,1.4vw,19px);
+  opacity:.85
+}
+.promo .acts
 
-        .buy-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 12px;
-            background: var(--whatsapp-green);
-            color: var(--white);
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background-color 0.3s, transform 0.2s;
-        }
+{display:flex;
+  flex-wrap:wrap;
+  gap:12px
+}
+.promo .demo
 
-        .buy-btn:hover {
-            background: var(--dark-blue);
-            color: var(--white);
-            text-decoration: none;
-            transform: translateY(-2px);
-        }
+{grid-column:1/-1;
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .8s var(--ease)
+}
+.promo .demo.open
 
-        .buy-btn i { font-size: 1.1rem; }
+{grid-template-rows:1fr
+}
+.promo .demo>div
 
-        /* ====== Footer ====== */
-        .footer {
-            background-color: var(--dark-blue);
-            color: var(--light-gray);
-            padding: 50px 20px;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-        }
+{overflow:hidden
+}
+.promo .demo img
 
-        .footer-section { margin: 20px; max-width: 300px; }
+{border-radius:20px;
+  margin:8px auto 0;
+  max-height:70vh;
+  width:auto
+}
+.promo::after
 
-        .footer-section h4 {
-            color: var(--white);
-            font-size: 1.2em;
-            margin-bottom: 20px;
-        }
+{content:"";
+  position:absolute;
+  right:-120px;
+  bottom:-160px;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:var(--orange);
+  opacity:.12;
+  filter:blur(10px);
+  pointer-events:none;
+  z-index:0
+}
+@media(max-width:820px)
 
-        .footer-section p, .footer-section a {
-            font-size: 0.9em;
-            line-height: 1.6;
-            color: var(--white);
-        }
-        .footer-section a { transition: color 0.3s; }
-        .footer-section a:hover { color: var(--white); }
+{.promo
 
-        .footer-section ul { list-style: none; padding: 0; }
-        .footer-section ul li { margin-bottom: 10px; }
+{grid-template-columns:1fr
+}.tabsbar
 
-        .contact-info div {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .contact-info .icon {
-            background-color: var(--dark-blue);
-            color: var(--white);
-            border-radius: 50%;
-            width: 40px; height: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-right: 15px;
-        }
-
-        .social-icons a {
-            display: inline-block;
-            background-color: var(--dark-blue);
-            color: var(--white);
-            border-radius: 50%;
-            width: 40px; height: 40px;
-            text-align: center;
-            line-height: 40px;
-            margin-right: 10px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .social-icons a:hover {
-            background-color: var(--primary-orange);
-            color: var(--white);
-        }
-
-        .contact-button {
-            display: inline-block;
-            background-color: var(--primary-orange);
-            color: var(--white);
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-top: 20px;
-            transition: background-color 0.3s;
-        }
-        .contact-button:hover {
-            background-color: var(--white);
-            color: var(--dark-blue);
-        }
-
-        /* ====== Responsive ====== */
-        @media (max-width: 768px) {
-            .alert-bar { flex-direction: column; text-align: center; }
-            .alert-bar p { margin-bottom: 10px; }
-            .main-nav ul { flex-direction: column; gap: 1rem; align-items: center; }
-            .products-hero h1 { font-size: 2rem; }
-            .products-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
-            .products-container { padding: 1rem; }
-            .footer { flex-direction: column; text-align: center; align-items: center; }
-        }
-
-        @media (max-width: 480px) {
-            .products-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+{top:84px;
+  justify-content:flex-start
+}
+}
+</style>
