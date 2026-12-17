@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Education</title>
+<link rel="icon" type="image/png" href="./Media/web/favicon.png">
+<link rel="apple-touch-icon" href="./Media/web/favicon.png">
+<!--Removing Google Fonts APIs because they override global CSS Font styling-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="./assets/ghs.css">
+</head>
+<body>
+<!-- Scroll thread: echoes the long stem of the GHS mark -->
+<div class="thread" aria-hidden="true"><i></i></div>
+
+<!-- Alert bar -->
+<div class="alert">
+  <div class="wrap">
+    <p>Live better, everyday</p>
+    <nav aria-label="Utility">
+      <a href="./ContactUs.html">Need Help?</a>
+      <button type="button" class="sbtn" id="searchToggle" aria-label="Search"><i class="fas fa-search"></i><span class="lbl">Search...</span><kbd>Ctrl K</kbd></button>
+    </nav>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Gear Health Systems home">
+      <img src="./Media/web/mark.png" alt="" width="231" height="236">
+      <span><b>Gear Health<br>Systems</b><small>Driving Quality Healthcare</small></span>
+    </a>
+    <div class="hdr-act">
+      <a class="pill o appt" href="Appointment.html">Request an Appointment <i class="fas fa-arrow-right"></i></a>
+      <button type="button" class="pill n burger" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Full-screen menu -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Main navigation">
+  <div class="wrap top"><img src="./Media/web/mark.png" alt=""><button type="button" class="close" id="menuClose" aria-label="Close menu"><i class="fas fa-times"></i></button></div>
+  <div class="wrap body">
+    <nav aria-label="Main navigation"><ul id="menuList"><li><a href="index.html" style="transition-delay:0.15s">Home</a></li><li><a href="AboutUs.html" style="transition-delay:0.19s">About Us</a></li><li><a href="Locations.html" style="transition-delay:0.23s">Locations &amp;
+   Directions</a></li><li><a href="Services.html" style="transition-delay:0.27s">Departments &amp;
+   Services</a></li><li><a href="SelfHelp.html" style="transition-delay:0.31s">Self Help</a></li><li><a href="Products.html" style="transition-delay:0.35s">Healthcare Products</a></li><li><a href="Appointment.html" style="transition-delay:0.39s">Request an Appointment</a></li><li><a href="HealthNews.html" style="transition-delay:0.43s" aria-current="page">News &amp;
+   Health Library</a></li><li><a href="ContactUs.html" style="transition-delay:0.47s">Contact Us</a></li><li><a href="Problem.html" style="transition-delay:0.51s">Problem Statement</a></li><li><a href="Solutions.html" style="transition-delay:0.55s">Solutions</a></li></ul></nav>
+    <aside>
+      <p class="big">Live better, everyday</p>
+      <p>+254 (0)713 152 100</p>
+      <p>info@gearhealthsystem.com</p>
+    </aside>
+  </div>
+</div>
+
+<main class="lib library-page-content">
+  <section class="phero library-hero">
+    <img class="mark-bg" src="./Media/web/mark.png" alt="">
+    <div class="wrap">
+      <h1 class="page-title split"><span class="m"><span style="animation-delay:0.15s">Patient</span></span> <span class="m"><span style="animation-delay:0.20s">Education</span></span> <span class="m"><span style="animation-delay:0.25s">&amp;
+  </span></span> <span class="m serif"><span style="animation-delay:0.42s">Medical</span></span> <span class="m serif"><span style="animation-delay:0.47s">Journals</span></span></h1>
+      <p class="lead">Welcome to Patient Education page where you can get articles to download and read during your free time. To be informed about your #Health is to be empowered. Be empowered with us at Gear Health Systems.</p>
+    </div>
+  </section>
+  <section class="sec articles-container">
+    <div class="wrap">
+      <div class="chips" id="chips" role="group" aria-label="Filter articles by topic">
+        <button type="button" data-tag="" aria-pressed="true">All</button>
+        <button type="button" data-tag="Nutrition & Diet" aria-pressed="false">Nutrition & Diet</button>
+        <button type="button" data-tag="Fitness & Physical Activity" aria-pressed="false">Fitness & Physical Activity</button>
+        <button type="button" data-tag="Mental & Emotional Health" aria-pressed="false">Mental & Emotional Health</button>
+        <button type="button" data-tag="Sexual & Reproductive Health" aria-pressed="false">Sexual & Reproductive Health</button>
+        <button type="button" data-tag="Preventive Care & Healthy Habits" aria-pressed="false">Preventive Care & Healthy Habits</button>
+        <button type="button" data-tag="Chronic Conditions & Everyday Management" aria-pressed="false">Chronic Conditions & Everyday Management</button>
+        <button type="button" data-tag="Life Stages & Family Health" aria-pressed="false">Life Stages & Family Health</button>
+        <button type="button" data-tag="First Aid & Home Care" aria-pressed="false">Innovation</button>
+      </div>
+
+       <!--Reusing the Article cards but instead of a link, it opens a PDF to View, then Download (optional)-->
+      <div class="arts articles-grid" id="arts">
+        <!--Article 1--> 
+      <article class="article rv article-card" data-tag="Fitness & Physical Activity">
+        <a class="im" href="./articles/Average Daily Physical Activities to Be Healthy.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Daily Fitness.png" alt="Physical Activity" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Fitness &amp; Physical Activity</span>
+          <h3>Average Daily Physical Activities to Be Healthy</h3>
+          <p>Tired of your sedentary lifestyle and want to change, yet don't know where to start? Read this article to see how physically
+             engaging your daily lifestyle is important in maintaining cardio-vascular health, preventing chronic illnesses and improving mental health.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Average Daily Physical Activities to Be Healthy.pdf"
+              data-title="Average Daily Physical Activities to Be Healthy">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Average Daily Physical Activities to Be Healthy.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article> 
+
+      <!--Article 2--> 
+      <article class="article rv article-card" data-tag="Sexual & Reproductive Health">
+        <a class="im" href="./articles/Family Planning Wall Chart Single web.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Family Planning.png" alt="Couples' Family Planning" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Sexual & Reproductive Health</span>
+          <h3>An Informed Guide to Family Planning</h3>
+          <p> Sex between couples brings them together, however, the worry of unexpected pregnancies can be quite a burden. This is a great guide to know what family planning method works besf for you and your partner.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Family Planning Wall Chart Single web.pdf" 
+              data-title="Family Planning Guide">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Family Planning Wall Chart Single web.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 3--> 
+      <article class="article rv article-card" data-tag="Life Stages & Family Health">
+        <a class="im" href="./articles/Five Reasons to Immunize your Child.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Importance of Child Immunization.png" alt="Child Immunized" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Life Stages & Family Health</span>
+          <h3>Importance of Child Immunisation</h3>
+          <p> Are you a young parent bombarded with information about how vaccines causes autism? Read this journal to get article from doctors on tried and tested vaccines for hundred of years instead of social media "medics".</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Five Reasons to Immunize your Child.pdf" 
+              data-title="Importance of Child Immunization">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Five Reasons to Immunize your Child.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 4--> 
+      <article class="article rv article-card" data-tag="First Aid & Home Care">
+        <a class="im" href="./articles/Corona Taking Care of Your Family.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Nursing Covid Patient.png" alt="Nursing a Covid Patient" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">First Aid & Home Care</span>
+          <h3>Nursing a Covid Patient at Home</h3>
+          <p> The pandemic is over but COVID isn't. Here is how to take care of your family member who may be down with COVID-19 without compromising on your health, or that of the rest of the family while ensuring a steady recovery.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Corona Taking Care of Your Family.pdf" 
+              data-title="Corona Taking Care of Your Family">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Corona Taking Care of Your Family.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 5--> 
+      <article class="article rv article-card" data-tag="Nutrition & Diet">
+        <a class="im" href="./articles/Gut Health-Treating Digestive Disorders.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Gut Health.png" alt="Blending Healthy Smoothies" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Nutrition & Diet</span>
+          <h3>Gut Health: Treating Digestive Disorders</h3>
+          <p>If you are struggling with bloating, constipation, stomach upsets and acne this is the article for you. What we eat is what makes us and this article informs you on how to improve your gut health naturally, through a healthy diet, in the comfort of your home.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Gut Health-Treating Digestive Disorders.pdf" 
+              data-title="Gut Health-Treating Digestive Disorders">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Gut Health-Treating Digestive Disorders.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 6--> 
+      <article class="article rv article-card" data-tag="Preventive Care & Healthy Habits">
+        <a class="im" href="./articles/Heatlhy Living Guide.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Healthy Lifestyle.png" alt="Healthy Lifestyle" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Preventive Care & Healthy Habits</span>
+          <h3>Choosing a Healthy Lifestyle</h3>
+          <p>Living a healthy lifestyle is more than running or going to the gym. It is wholesome. What we eat, how much we sleep, how much we move, what mental state are we in, how much water we take, do we take regular health check ups? Engage with this to see where to improve and what you've been doing greatly so far.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Heatlhy Living Guide.pdf" 
+              data-title="Healthy Lifestyle">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Heatlhy Living Guide.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 7--> 
+      <article class="article rv article-card" data-tag="Preventive Care & Healthy Habits">
+        <a class="im" href="./articles/Keep your Brain at the Top of it's Game.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Playing Mind Games.png" alt="Playing Board Games" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Preventive Care & Healthy Habits</span>
+          <h3>Keeping your Brain Active</h3>
+          <p>Brain rot is rotting our brains literally. Social media algorithms are built to keep up hooked, movies and shows are one button away,AI is summarizing everything and making it too easy for us. That is very dangerous. Science says keeping our brains dull keeps increases risk of developing dementia, Alzheimer's disease in old age. Read on how you can keep that brain bright every day. </p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Keep your Brain at the Top of it's Game.pdf" 
+              data-title="Keep your Brain at the Top of it's Game">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Keep your Brain at the Top of it's Game.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 8--> 
+      <article class="article rv article-card" data-tag="Chronic Conditions & Everyday Management">
+        <a class="im" href="./articles/Living with Athritis- A Guide for Young Adults.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Athritis.png" alt="Aching Knee" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Chronic Conditions & Everyday Management</span>
+          <h3>Living with Athritis: A Guide for Young Adults</h3>
+          <p>We think of athritis we think of old people, right? Young people get athritis to. This may be due to genetics passed down from 
+            a parent suffering from athrititis, pooe diet not rich in Calsium, Vitamin D and Phosporous or
+             lifestyle habits. Did you also know athletes are more likely to get athritis because of extensive joint use? 
+             Read this article to debunk what you thought you knew about athritis and how to prevent or manage it.</p>
+          
+          <div class="pdf-actions"> 
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Living with Athritis- A Guide for Young Adults.pdf" 
+              data-title="Living with Athritis- A Guide for Young Adults">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Living with Athritis- A Guide for Young Adults.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 9--> 
+      <article class="article rv article-card" data-tag="Chronic Conditions & Everyday Management">
+        <a class="im" href="./articles/Management of Type 2 Diabetes in Adults.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Diabetes.png" alt="Blood Sugar Test" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Chronic Conditions & Everyday Management</span>
+          <h3>Managing Type 2 Diabetes in Adults</h3>
+          <p>A diabetes diagnosis is not a death sentence. Diabetes is a very manageable disease, just needs regular blood tests, changing diet to low sugar foods, increasing physical activity to recommended levels and general body maintenance.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Management of Type 2 Diabetes in Adults.pdf" 
+              data-title="Management of Type 2 Diabetes in Adults">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Management of Type 2 Diabetes in Adults.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 10--> 
+      <article class="article rv article-card" data-tag="Mental & Emotional Health">
+        <a class="im" href="./articles/Men and Mental Health.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Men's Mental Health.png" alt="Men's Mental Health" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Mental & Emotional Health</span>
+          <h3>Men's Mental Health</h3>
+          <p>"Men aren't allowed to cry" and other masculinty notions thrown around by culture and social norms are
+             pushing men to suicie.In a fast-paced world, it is easy for men to abandon themselves to pursue provision
+              for their families. However, it is key to take care of one's mental health as a man. Rread this to learn
+               how to further take care of yourself.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Men and Mental Health.pdf" 
+              data-title="Men's Mental Health">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Men and Mental Health.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!--Article 11--> 
+      <article class="article rv article-card" data-tag="Life Stages & Family Health">
+        <a class="im" href="./articles/Nutrition During Pregnancy.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Pregnant Women Diet.png" alt="Pregnant Women Diet" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Life Stages & Family Health</span>
+          <h3>Nutrition During Pregnancy</h3>
+          <p> </p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Nutrition During Pregnancy.pdf" 
+              data-title="Average Daily Physical Activities to Be Healthy">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Nutrition During Pregnancy.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article>
+
+        </div>
+
+      <section class="sub subscribe-section rv">
+        <i class="fas fa-envelope-open-text env" aria-hidden="true"></i>
+        <div class="subscribe-content">
+          <h2>Never Miss a Health Tip</h2>
+          <p>Join our newsletter to receive GHS offers, wellness updates, and expert health tips delivered straight to your inbox.</p>
+        </div>
+        <a href="https://gearhealthsystem.us14.list-manage.com/subscribe?u=cd9b467c2f649fba8f7be080d&amp;
+  id=76d45def14" class="pill n subscribe-btn" target="_blank" rel="noopener"><i class="fas fa-envelope-open-text"></i> Subscribe for Health Tips</a>
+      </section>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="ftr footer">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="rv">ABOUT GEAR HEALTH SYSTEMS.<span>Gear Health Systems is Disrupting Access Barriers to Quality Healthcare in Africa.</span></h2>
+      <a href="./ContactUs.html" class="bigbtn contact-button rv">Contact Us<i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="cols">
+      <div class="rv">
+        <h4>REACH OUT</h4>
+        <a class="ci" href="tel:+254713152100"><i class="fas fa-phone"></i><span>+254 (0)713 152 100</span></a>
+        <a class="ci" href="mailto:info@gearhealthsystem.com"><i class="fas fa-envelope"></i><span>info@gearhealthsystem.com</span></a>
+        <div class="soc">
+          <a href="https://x.com/GearHealthSys" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://ke.linkedin.com/company/gear-health" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/gearhealthsys/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/GearHealthSys#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/channel/UCQjUg2zZ-jx1KfQMcDkmr7w" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="rv">
+        <h4>NAVIGATE</h4>
+        <ul>
+          <li><a href="./AboutUs.html">About Us</a></li>
+          <li><a href="./Locations.html">Locations &amp;
+   Directions</a></li>
+          <li><a href="./Services.html">Departments &amp;
+   Services</a></li>
+          <li><a href="./SelfHelp.html">Self Help</a></li>
+          <li><a href="./Products.html">Our Products</a></li>
+          <li><a href="./Appointment.html">Request an Appointment</a></li>
+          <li><a href="./HealthNews.html">News &amp;
+   Health Library</a></li>
+          <li><a href="./ContactUs.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="giant" aria-hidden="true">Gear Health Systems</p>
+  </div>
+</footer>
+
+<!-- Search overlay -->
+<div class="so search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="sm search-modal" role="dialog" aria-label="Search Gear Health">
+    <button class="x search-close" id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
+    <h3>Search Gear Health</h3>
+    <div class="si"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Try 'appointment', 'products', 'location'..." autocomplete="off"></div>
+    <ul class="sr search-results" id="searchResults"><li class="search-hint">Start typing to search…</li></ul>
+  </div>
+</div>
+
+<script src="./assets/ghs.js"></script>
+<!-- PDF Modal (For both Desktop Popup / Mobile Inline) -->
+<div class="pdf-modal-overlay" id="pdfModal" aria-hidden="true">
+  <div class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-modal-header">
+      <h4 id="pdfModalTitle">PDF Preview</h4>
+      <button type="button" class="pdf-modal-close" id="pdfModalClose" aria-label="Close PDF preview">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="pdf-modal-body">
+      <iframe id="pdfModalFrame" src="" title="PDF Document"></iframe>
+    </div>
+    <div class="pdf-modal-footer">
+      <a id="pdfModalDownload" href="#" download class="pdf-btn download-btn">
+        <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download PDF
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
+<script>
+
+{
+  const chips = [...document.querySelectorAll('#chips button')];
+  const arts = [...document.querySelectorAll('#arts .article')];
+  chips.forEach(c => c.addEventListener('click', () => 
+  {
+    const tag = c.dataset.tag;
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    arts.forEach((a, i) => 
+      {
+          const show = !tag || a.dataset.tag === tag;
+          a.hidden = !show;
+          // only the first article is featured, and only in the full list
+          a.classList.toggle('feat', !tag && i === 0);
+          if (show && !GHS.reduce) a.animate([
+          {opacity: 0, transform: 'translateY(16px)'}, 
+          {opacity: 1, transform: 'none'}], 
+          {duration: 600, easing: 'cubic-bezier(.22,1,.36,1)'});  
+       });
+  }));
+}
+</script>
+
+<style>
+.lib .phero .lead
+{max-width:72ch;
+  font-size:clamp(16px,1.3vw,18px)
+}
+.chips
+{display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:clamp(28px,4vw,48px)
+}
+.chips button
+{min-height:44px;
+  padding:0 18px;
+  border-radius:99px;
+  border:1.5px solid var(--line);
+  background:#fff;
+  font:600 14px var(--sans);
+  color:var(--navy);
+  cursor:pointer;
+  transition:background .35s,border-color .35s,color .35s
+}
+.chips button:hover
+{border-color:var(--orange)
+}
+.chips button[aria-pressed=true]
+{background:var(--navy);
+  border-color:var(--navy);
+  color:#fff
+}
+.arts
+{display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2vw,28px)
+}
+.article
+{display:flex;
+  flex-direction:column;
+  border-radius:26px;
+  overflow:hidden;
+  background:var(--paper);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease)
+}
+.article:hover
+{transform:translateY(-6px);
+  box-shadow:0 30px 50px -34px rgb(30 49 72/.5)
+}
+.article[hidden]
+{display:none
+}
+.article .im
+{display:block;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:var(--line)
+}
+.article .im img
+{width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1.2s var(--ease)
+}
+.article:hover .im img
+{transform:scale(1.06)
+}
+.article .bd
+{padding:clamp(20px,2.2vw,28px);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  flex:1
+}
+.article .tag
+{align-self:flex-start;
+  font-size:12px;
+  font-weight:700;
+  color:var(--orange);
+  background:rgb(236 125 49/.12);
+  padding:6px 12px;
+  border-radius:99px
+}
+.article h3
+{margin:0;
+  font-size:clamp(19px,1.6vw,22px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.22
+}
+.article p
+{margin:0;
+  font-size:15px;
+  opacity:.78;
+  display:-webkit-box;
+ -webkit-line-clamp:6;
+  line-clamp:6;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  flex:1
+}
+.article .read-more
+{align-self:flex-start;
+  margin-top:6px
+}
+.article.feat
+{grid-column:1/-1;
+  flex-direction:row;
+  background:var(--navy);
+  color:#fff
+}
+.article.feat .im
+{flex:1.2;
+  aspect-ratio:auto;
+  min-height:420px
+}
+.article.feat .bd
+{flex:1;
+  justify-content:center;
+  padding:clamp(28px,4vw,56px)
+}
+.article.feat h3
+{font-size:clamp(30px,3.4vw,48px);
+  line-height:1.05;
+  letter-spacing:-.035em
+}
+.article.feat p
+{font-size:17px;
+ -webkit-line-clamp:4;
+  line-clamp:4;
+  flex:none
+}
+.article.feat .tag
+{background:rgb(236 125 49/.2)
+}
+.article.feat .read-more
+{color:#fff
+}
+@media(max-width:980px)
+{.arts
+{grid-template-columns:repeat(2,minmax(0,1fr))
+}
+}
+@media(max-width:640px)
+{.chips
+{flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:none;
+  margin-inline:calc(-1 * clamp(18px,4vw,48px));
+  padding-inline:clamp(18px,4vw,48px)
+}.chips button
+{flex:none
+}.arts
+{grid-template-columns:1fr
+}.article.feat
+{flex-direction:column
+}.article.feat .im
+{min-height:0;
+  aspect-ratio:16/10
+}
+}
+
+/* PDF Action buttons */
+.pdf-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--navy, #1e3148);
+  background: none;
+  border: none;
+  padding: 6px 0;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+/* Orange underline like your original style */
+.pdf-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--orange, #ec7d31);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.pdf-btn:hover,
+.pdf-btn:active,
+.pdf-btn:focus-visible {
+  color: var(--orange, #ec7d31);
+}
+
+.pdf-btn:hover::after,
+.pdf-btn:active::after {
+  transform: scaleX(1);
+}
+
+.pdf-btn svg {
+  transition: stroke 0.25s ease;
+  flex-shrink: 0;
+}
+
+.pdf-btn:hover svg,
+.pdf-btn:active svg {
+  stroke: var(--orange, #ec7d31);
+}
+
+/* --- Modal Overlay --- */
+.pdf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+
+.pdf-modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Desktop Modal Window */
+.pdf-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 960px;
+  height: 90vh;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+}
+
+.pdf-modal-overlay.active .pdf-modal {
+  transform: translateY(0) scale(1);
+}
+
+.pdf-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.pdf-modal-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--navy, #1e3148);
+}
+
+.pdf-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s, background 0.2s;
+}
+
+.pdf-modal-close:hover {
+  color: var(--orange, #ec7d31);
+  background: rgba(236, 125, 49, 0.1);
+}
+
+.pdf-modal-body {
+  flex: 1;
+  background: #525659;
+  position: relative;
+}
+
+.pdf-modal-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.pdf-modal-footer {
+  padding: 12px 24px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  background: #fafafa;
+}
+
+/* --- Mobile Only: Inline / Bottom Sheet Style --- */
+@media (max-width: 768px) {
+  .pdf-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .pdf-modal {
+    max-width: 100%;
+    height: 85vh;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+  }
+  .pdf-modal-overlay.active .pdf-modal {
+    transform: translateY(0);
+  }
+  .pdf-modal-header {
+    padding: 14px 18px;
+  }
+  .pdf-modal-footer {
+    padding: 12px 18px;
+  }
+}
+
+/* Subscribe band */
+.sub
+{margin-top:clamp(64px,9vw,120px);
+  background:var(--orange);
+  color:#fff;
+  border-radius:40px;
+  padding:clamp(36px,6vw,80px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:32px;
+  align-items:center;
+  position:relative;
+  overflow:hidden
+}
+.sub h2
+{margin:0 0 12px;
+  font-family:var(--sans-serif);
+  font-weight:400;
+  font-style:italic;
+  font-size:clamp(40px,5.4vw,76px);
+  line-height:1
+}
+.sub p
+{margin:0;
+  max-width:52ch;
+  font-size:clamp(16px,1.4vw,19px)
+}
+.sub .env
+{position:absolute;
+  right:6%;
+  top:-30px;
+  font-size:180px;
+  opacity:.1;
+  transform:rotate(-12deg);
+  animation:float 9s ease-in-out infinite alternate;
+  pointer-events:none
+}
+@media(max-width:820px)
+{.sub
+{grid-template-columns:1fr
+}
+}
+</style>

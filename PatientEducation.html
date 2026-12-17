@@ -59,289 +59,554 @@
   <section class="phero library-hero">
     <img class="mark-bg" src="./Media/web/mark.png" alt="">
     <div class="wrap">
-      <h1 class="page-title split"><span class="m"><span style="animation-delay:0.15s">Health</span></span> <span class="m"><span style="animation-delay:0.20s">News</span></span> <span class="m"><span style="animation-delay:0.25s">&amp;
-  </span></span> <span class="m serif"><span style="animation-delay:0.42s">Medical</span></span> <span class="m serif"><span style="animation-delay:0.47s">Library</span></span></h1>
-      <p class="lead">Welcome to #myHealthyPath which is a monthly newsletter dedicated to providing you with the tools, resources, and inspiration you need to lead a healthier and happier life. Whether you're looking to improve your physical health, mental well-being, or overall wellness, our team of experts will share the latest tips, research, and strategies to help you achieve your goals. Join our community of like-minded individuals on the path to optimal health and wellness.</p>
+      <h1 class="page-title split"><span class="m"><span style="animation-delay:0.15s">Patient</span></span> <span class="m"><span style="animation-delay:0.20s">Education</span></span> <span class="m"><span style="animation-delay:0.25s">&amp;
+  </span></span> <span class="m serif"><span style="animation-delay:0.42s">Medical</span></span> <span class="m serif"><span style="animation-delay:0.47s">Journals</span></span></h1>
+      <p class="lead">Welcome to Patient Education page where you can get articles to download and read during your free time. To be informed about your #Health is to be empowered. Be empowered with us at Gear Health Systems.</p>
     </div>
   </section>
   <section class="sec articles-container">
     <div class="wrap">
       <div class="chips" id="chips" role="group" aria-label="Filter articles by topic">
         <button type="button" data-tag="" aria-pressed="true">All</button>
-        <button type="button" data-tag="Women&#x27;
-  s Health" aria-pressed="false">Women&#x27;
-  s Health</button>
-        <button type="button" data-tag="Men&#x27;
-  s Health" aria-pressed="false">Men&#x27;
-  s Health</button>
-        <button type="button" data-tag="Healthy Lifestyle" aria-pressed="false">Healthy Lifestyle</button>
-        <button type="button" data-tag="Nutrition" aria-pressed="false">Nutrition</button>
-        <button type="button" data-tag="Drug and Substance Abuse" aria-pressed="false">Drug and Substance Abuse</button>
-        <button type="button" data-tag="Mental Health" aria-pressed="false">Mental Health</button>
-        <button type="button" data-tag="Public Health" aria-pressed="false">Public Health</button>
-        <button type="button" data-tag="Innovation" aria-pressed="false">Innovation</button>
+        <button type="button" data-tag="Nutrition & Diet" aria-pressed="false">Nutrition & Diet</button>
+        <button type="button" data-tag="Fitness & Physical Activity" aria-pressed="false">Fitness & Physical Activity</button>
+        <button type="button" data-tag="Mental & Emotional Health" aria-pressed="false">Mental & Emotional Health</button>
+        <button type="button" data-tag="Sexual & Reproductive Health" aria-pressed="false">Sexual & Reproductive Health</button>
+        <button type="button" data-tag="Preventive Care & Healthy Habits" aria-pressed="false">Preventive Care & Healthy Habits</button>
+        <button type="button" data-tag="Chronic Conditions & Everyday Management" aria-pressed="false">Chronic Conditions & Everyday Management</button>
+        <button type="button" data-tag="Life Stages & Family Health" aria-pressed="false">Life Stages & Family Health</button>
+        <button type="button" data-tag="First Aid & Home Care" aria-pressed="false">Innovation</button>
       </div>
+
+       <!--Reusing the Article cards but instead of a link, it opens a PDF to View, then Download (optional)-->
       <div class="arts articles-grid" id="arts">
-      <article class="article feat rv article-card" data-tag="Women&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/12/menopause-managing-transition.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Menopause.jpg" alt="Menopause" loading="lazy"></a>
+        <!--Article 1--> 
+      <article class="article rv article-card" data-tag="Fitness & Physical Activity">
+        <a class="im" href="./articles/Average Daily Physical Activities to Be Healthy.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Daily Fitness.png" alt="Physical Activity" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Women&#x27;
-  s Health</span>
-          <h3>Understanding Menopause</h3>
-          <p>Perimenopause and menopause are both transitional phases that indicate an end to your reproductive years. Premenopause, on the other hand, is when there are no symptoms of either. Menopause officially marks the end of female reproduction.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/12/menopause-managing-transition.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Fitness &amp; Physical Activity</span>
+          <h3>Average Daily Physical Activities to Be Healthy</h3>
+          <p>Tired of your sedentary lifestyle and want to change, yet don't know where to start? Read this article to see how physically
+             engaging your daily lifestyle is important in maintaining cardio-vascular health, preventing chronic illnesses and improving mental health.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Average Daily Physical Activities to Be Healthy.pdf"
+              data-title="Average Daily Physical Activities to Be Healthy">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Average Daily Physical Activities to Be Healthy.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </article> 
+
+      <!--Article 2--> 
+      <article class="article rv article-card" data-tag="Sexual & Reproductive Health">
+        <a class="im" href="./articles/Family Planning Wall Chart Single web.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Family Planning.png" alt="Couples' Family Planning" loading="lazy">
+        </a>
+        <div class="bd article-body">
+          <span class="tag category-tag">Sexual & Reproductive Health</span>
+          <h3>An Informed Guide to Family Planning</h3>
+          <p> Sex between couples brings them together, however, the worry of unexpected pregnancies can be quite a burden. This is a great guide to know what family planning method works besf for you and your partner.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Family Planning Wall Chart Single web.pdf" 
+              data-title="Family Planning Guide">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Family Planning Wall Chart Single web.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Men&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/11/early-symptoms-of-prostate-cancer.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Prostrate.jpg" alt="Early Symptoms of Prostate Cancer" loading="lazy"></a>
+
+      <!--Article 3--> 
+      <article class="article rv article-card" data-tag="Life Stages & Family Health">
+        <a class="im" href="./articles/Five Reasons to Immunize your Child.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Importance of Child Immunization.png" alt="Child Immunized" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Men&#x27;
-  s Health</span>
-          <h3>Early Signs &amp;
-   Symptoms of Prostrate Cancer</h3>
-          <p>Prostate cancer is one of the leading cancers in males. Symptoms may include pain, bladder issues, or sexual dysfunction. Early detection is key. What are the earliest symptoms of prostate cancer?</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/11/early-symptoms-of-prostate-cancer.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Life Stages & Family Health</span>
+          <h3>Importance of Child Immunisation</h3>
+          <p> Are you a young parent bombarded with information about how vaccines causes autism? Read this journal to get article from doctors on tried and tested vaccines for hundred of years instead of social media "medics".</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Five Reasons to Immunize your Child.pdf" 
+              data-title="Importance of Child Immunization">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Five Reasons to Immunize your Child.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Women&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/10/breast-cancer-treatment-options.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Breast-Cancer.jpg" alt="Breast Cancer" loading="lazy"></a>
+
+      <!--Article 4--> 
+      <article class="article rv article-card" data-tag="First Aid & Home Care">
+        <a class="im" href="./articles/Corona Taking Care of Your Family.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Nursing Covid Patient.png" alt="Nursing a Covid Patient" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Women&#x27;
-  s Health</span>
-          <h3>Breast Cancer Treatment Options</h3>
-          <p>There are several ways to approach treatment for breast cancer, and it often takes a combination of therapies. It’s important to weigh the potential benefits, side effects, and risks of each option.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/10/breast-cancer-treatment-options.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">First Aid & Home Care</span>
+          <h3>Nursing a Covid Patient at Home</h3>
+          <p> The pandemic is over but COVID isn't. Here is how to take care of your family member who may be down with COVID-19 without compromising on your health, or that of the rest of the family while ensuring a steady recovery.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Corona Taking Care of Your Family.pdf" 
+              data-title="Corona Taking Care of Your Family">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Corona Taking Care of Your Family.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Healthy Lifestyle">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2025/05/habits-to-form-now-for-longer-life.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Healthy-Living.jpg" alt="Healthy Lifestyle" loading="lazy"></a>
+
+      <!--Article 5--> 
+      <article class="article rv article-card" data-tag="Nutrition & Diet">
+        <a class="im" href="./articles/Gut Health-Treating Digestive Disorders.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Gut Health.png" alt="Blending Healthy Smoothies" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Healthy Lifestyle</span>
-          <h3>Habits to form Now for a Longer Life</h3>
-          <p>Eating a nutritious diet and exercising regularly may increase your life expectancy. Other factors, like overeating and drinking more than a moderate level of alcohol, may increase your risk of certain diseases. Many people think that life expectancy is largely determined by genetics. However, genes play a much smaller role than originally believed.</p>
-          <a href="https://healthypathjournal.blogspot.com/2025/05/habits-to-form-now-for-longer-life.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Nutrition & Diet</span>
+          <h3>Gut Health: Treating Digestive Disorders</h3>
+          <p>If you are struggling with bloating, constipation, stomach upsets and acne this is the article for you. What we eat is what makes us and this article informs you on how to improve your gut health naturally, through a healthy diet, in the comfort of your home.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Gut Health-Treating Digestive Disorders.pdf" 
+              data-title="Gut Health-Treating Digestive Disorders">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Gut Health-Treating Digestive Disorders.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Nutrition">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2025/03/healthy-cooking-on-budget.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Healthy-Eating.jpg" alt="Healthy Eating" loading="lazy"></a>
+
+      <!--Article 6--> 
+      <article class="article rv article-card" data-tag="Preventive Care & Healthy Habits">
+        <a class="im" href="./articles/Heatlhy Living Guide.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Healthy Lifestyle.png" alt="Healthy Lifestyle" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Nutrition</span>
-          <h3>Healthy Cooking on a Budget</h3>
-          <p>Cooking healthy meals on a budget can seem daunting, but it doesn&#x27;
-  t have to be. With a bit of planning and creativity, you can prepare nutritious meals without breaking the bank.</p>
-          <a href="https://healthypathjournal.blogspot.com/2025/03/healthy-cooking-on-budget.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Preventive Care & Healthy Habits</span>
+          <h3>Choosing a Healthy Lifestyle</h3>
+          <p>Living a healthy lifestyle is more than running or going to the gym. It is wholesome. What we eat, how much we sleep, how much we move, what mental state are we in, how much water we take, do we take regular health check ups? Engage with this to see where to improve and what you've been doing greatly so far.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Heatlhy Living Guide.pdf" 
+              data-title="Healthy Lifestyle">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Heatlhy Living Guide.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Drug and Substance Abuse">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2025/02/alcohol-and-cancer-what-is-truth.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Alcohol.jpg" alt="Alcohol" loading="lazy"></a>
+
+      <!--Article 7--> 
+      <article class="article rv article-card" data-tag="Preventive Care & Healthy Habits">
+        <a class="im" href="./articles/Keep your Brain at the Top of it's Game.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Playing Mind Games.png" alt="Playing Board Games" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Drug and Substance Abuse</span>
-          <h3>Alcohol and Cancer - What is the Truth?</h3>
-          <p>Alcohol consumption is a well-established risk factor for several types of cancer. While moderate drinking is often considered acceptable in many cultures, research consistently shows that even small amounts of alcohol can increase cancer risk.</p>
-          <a href="https://healthypathjournal.blogspot.com/2025/02/alcohol-and-cancer-what-is-truth.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Preventive Care & Healthy Habits</span>
+          <h3>Keeping your Brain Active</h3>
+          <p>Brain rot is rotting our brains literally. Social media algorithms are built to keep up hooked, movies and shows are one button away,AI is summarizing everything and making it too easy for us. That is very dangerous. Science says keeping our brains dull keeps increases risk of developing dementia, Alzheimer's disease in old age. Read on how you can keep that brain bright every day. </p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Keep your Brain at the Top of it's Game.pdf" 
+              data-title="Keep your Brain at the Top of it's Game">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Keep your Brain at the Top of it's Game.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Healthy Lifestyle">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2025/01/becoming-goalgetter-for-your-health.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Healthy-Lifestyle.jpg" alt="Healthy Lifetsyle" loading="lazy"></a>
+
+      <!--Article 8--> 
+      <article class="article rv article-card" data-tag="Chronic Conditions & Everyday Management">
+        <a class="im" href="./articles/Living with Athritis- A Guide for Young Adults.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Athritis.png" alt="Aching Knee" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Healthy Lifestyle</span>
-          <h3>Becoming a GoalGetter for your Health</h3>
-          <p>The start of a new year is the perfect time to set new goals and make positive changes in your life. When it comes to health and wellness , incorporating healthy habits into your daily routine can lead to significant improvements in your overall wellbeing . .</p>
-          <a href="https://healthypathjournal.blogspot.com/2025/01/becoming-goalgetter-for-your-health.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Chronic Conditions & Everyday Management</span>
+          <h3>Living with Athritis: A Guide for Young Adults</h3>
+          <p>We think of athritis we think of old people, right? Young people get athritis to. This may be due to genetics passed down from 
+            a parent suffering from athrititis, pooe diet not rich in Calsium, Vitamin D and Phosporous or
+             lifestyle habits. Did you also know athletes are more likely to get athritis because of extensive joint use? 
+             Read this article to debunk what you thought you knew about athritis and how to prevent or manage it.</p>
+          
+          <div class="pdf-actions"> 
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Living with Athritis- A Guide for Young Adults.pdf" 
+              data-title="Living with Athritis- A Guide for Young Adults">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Living with Athritis- A Guide for Young Adults.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Mental Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/09/managing-stress-at-work.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Managing-Stress.jpg" alt="Managing Stress" loading="lazy"></a>
+
+      <!--Article 9--> 
+      <article class="article rv article-card" data-tag="Chronic Conditions & Everyday Management">
+        <a class="im" href="./articles/Management of Type 2 Diabetes in Adults.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Diabetes.png" alt="Blood Sugar Test" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Mental Health</span>
-          <h3>Managing Stress at Work</h3>
-          <p>Stress is a normal part of life, but when it becomes chronic, it can have a negative impact on our mental and physical wellbeing. #Stress can cause a wide range of symptoms, including anxiety, depression, fatigue, and even physical illnesses such as heart disease. That&#x27;
-  s why it&#x27;
-  s important to learn how to manage stress effectively.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/09/managing-stress-at-work.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Chronic Conditions & Everyday Management</span>
+          <h3>Managing Type 2 Diabetes in Adults</h3>
+          <p>A diabetes diagnosis is not a death sentence. Diabetes is a very manageable disease, just needs regular blood tests, changing diet to low sugar foods, increasing physical activity to recommended levels and general body maintenance.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Management of Type 2 Diabetes in Adults.pdf" 
+              data-title="Management of Type 2 Diabetes in Adults">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Management of Type 2 Diabetes in Adults.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Public Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/08/what-is-monkeypox.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Monkeypox.jpg" alt="Monkeypox" loading="lazy"></a>
+
+      <!--Article 10--> 
+      <article class="article rv article-card" data-tag="Mental & Emotional Health">
+        <a class="im" href="./articles/Men and Mental Health.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Men's Mental Health.png" alt="Men's Mental Health" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Public Health</span>
-          <h3>What is Monkeypox?</h3>
-          <p>Monkeypox is a viral zoonotic disease caused by the monkeypox virus, similar to the smallpox virus. Origin: First discovered in 1958 in monkeys, with the first human case recorded in 1970 in the Democratic Republic of Congo. Current Situation: Recent outbreaks have raised global concern, with cases reported in several countries outside endemic regions.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/08/what-is-monkeypox.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Mental & Emotional Health</span>
+          <h3>Men's Mental Health</h3>
+          <p>"Men aren't allowed to cry" and other masculinty notions thrown around by culture and social norms are
+             pushing men to suicie.In a fast-paced world, it is easy for men to abandon themselves to pursue provision
+              for their families. However, it is key to take care of one's mental health as a man. Rread this to learn
+               how to further take care of yourself.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Men and Mental Health.pdf" 
+              data-title="Men's Mental Health">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Men and Mental Health.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Mental Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/07/is-mental-health-important.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Mental-Health.jpg" alt="Importance of Mental Health" loading="lazy"></a>
+
+      <!--Article 11--> 
+      <article class="article rv article-card" data-tag="Life Stages & Family Health">
+        <a class="im" href="./articles/Nutrition During Pregnancy.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Pregnant Women Diet.png" alt="Pregnant Women Diet" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Mental Health</span>
-          <h3>Is Mental Health Important?</h3>
-          <p>Mental health includes our emotional, psychological, and social well-being. It affects how we think, feel, and act. It also helps determine how we handle stress, relate to others, and make choices. Mental health is important at every stage of life, from childhood and adolescence through adulthood.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/07/is-mental-health-important.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Life Stages & Family Health</span>
+          <h3>Nutrition During Pregnancy</h3>
+          <p> Being pregnant is dietary consuming because you are eating for two. Between the pregnancy cravings, 
+            fear of body changes and the need to meet the fetus' dietary needs, new mothers may get bombarded with
+             information on what to eat and how much of it. This article seeks to clarify all of those questions for you.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Nutrition During Pregnancy.pdf" 
+              data-title="Nutrition During Pregnancy">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Nutrition During Pregnancy.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Drug and Substance Abuse">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/04/from-happy-hour-to-horrible-after-myths.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Hangover.jpg" alt="Nursing Hangovers" loading="lazy"></a>
+
+      <!--Article 12--> 
+      <article class="article rv article-card" data-tag="Fitness & Physical Activity">
+        <a class="im" href="./articles/Sports Nutrition Fundamentals To Improve Performance.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Athlete Diet.png" alt="Sports Woman Diet" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Drug and Substance Abuse</span>
-          <h3>From Happy Hour to Horrible After: Myths and Truths of Hangovers</h3>
-          <p>Hangover Cures: What Works With symptoms that include headache, nausea, dizziness, thirst, and sensitivity to light or sound, hangovers can feel awful. While science hasn’t found a cure yet, some remedies can help speed recovery. Ever wondered which hangover remedies really work? Find out.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/04/from-happy-hour-to-horrible-after-myths.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Fitness & Physical Activity</span>
+          <h3>Sports Nutrition Fundamentals To Improve Performance</h3>
+          <p>Participating in sports consistently requires a change in diet to meet those new bodily needs.
+             Athletes, sports people and people who work out regularly tend to eat slightly more and require 
+             more nutrients. More protein for muscle growth and repair, some starch and sugar for energy,
+              minerals for bone support and so much more.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Sports Nutrition Fundamentals To Improve Performance.pdf" 
+              data-title="Sports Nutrition Fundamentals To Improve Performance">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Sports Nutrition Fundamentals To Improve Performance.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Women&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/05/lets-talk-womens-health.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Women-s-Health.jpg" alt="Women&#x27;
-  s Health" loading="lazy"></a>
+
+      <!--Article 13--> 
+      <article class="article rv article-card" data-tag="Sexual & Reproductive Health">
+        <a class="im" href="./articles/SRHC in Young Teens and Adults.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Sex Education for the Youth.png" alt="Teenager Getting Sex Ed" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Women&#x27;
-  s Health</span>
-          <h3>Let&#x27;
-  s Talk Women&#x27;
-  s Health</h3>
-          <p>Cancer Screenings For Women Cancer is a health problem that can often be cured or managed when it is found early. Here are guidelines to check for some common cancers that affect women. Screening is checking for a disease when there are no signs. All adults should have a cancer related check-up every 3 years between the ages of 20 to 39 and every year starting at 40.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/05/lets-talk-womens-health.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Sexual & Reproductive Health</span>
+          <h3>Sexual Health Education for Young Teens and Adults</h3>
+          <p> Young teens and adults have been having sex since time immemorial. Making it a shameful
+             topic that we must all avoid is what causes teenage pregnancy, rampant STI infection rate 
+             and leaves naive teens to be exploited by predatory adults. It is important for children, 
+             teens and youth to know abot their bodies, what is safe touch and what is safe sex 
+             for their own wellbeing. </p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/SRHC in Young Teens and Adults.pdf" 
+              data-title="Sexual Health Education for Young Teens and Adults">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/SRHC in Young Teens and Adults.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Women&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/03/beauty-products-who-has-answer-nature.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Skincare.jpg" alt="Women&#x27;
-  s Beautycare" loading="lazy"></a>
+
+      <!--Article 14--> 
+      <article class="article rv article-card" data-tag="Life Stages & Family Health">
+        <a class="im" href="./articles/The Importance of Play in Child Development.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Children Playing.png" alt="Children Playing" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Women&#x27;
-  s Health</span>
-          <h3>Beauty Products: Who has the answer, Nature or the Mirror?</h3>
-          <p>Natural beauty products are becoming increasingly popular as more and more people become aware of the potential risks associated with using synthetic and chemical-based #beauty products. These products are made with natural and organic ingredients, which are gentler on the skin and better for the environment. Here are some benefits of using natural and organic #beauty products.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/03/beauty-products-who-has-answer-nature.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Life Stages & Family Health</span>
+          <h3>The Importance of Play in Child Development</h3>
+          <p>Children are now being conditioned to a sendentary lifestyle. Staying indoors,being infront of a tablet, living in apartments, going to schools without a playground and this is catastrophic for their mental development. Children must play as this part of their brain and social development.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/The Importance of Play in Child Development.pdf" 
+              data-title="The Importance of Play in Child Development">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/The Importance of Play in Child Development.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Healthy Lifestyle">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/02/cancer-prevention-is-start-of-cure.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Cancer.jpg" alt="Preventing Canver" loading="lazy"></a>
+
+      <!--Article 15--> 
+      <article class="article rv article-card" data-tag="Mental & Emotional Health">
+        <a class="im" href="./articles/Women's Mental Health.pdf" target="_blank" tabindex="-1" aria-hidden="true">
+          <img src="./Media/web/pdfs/Women's Mental Health.jpg" alt="Woman At Therapy" loading="lazy">
+        </a>
         <div class="bd article-body">
-          <span class="tag category-tag">Healthy Lifestyle</span>
-          <h3>Cancer: Prevention is the Start of Cure</h3>
-          <p>Cancer is a leading cause of death worldwide, and it&#x27;
-  s important to take steps to prevent it from developing in the first place. While there&#x27;
-  s no guaranteed way to prevent cancer, there are steps you can take to reduce your risk.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/02/cancer-prevention-is-start-of-cure.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+          <span class="tag category-tag">Mental & Emotional Health</span>
+          <h3>Women can ignore their mental health especially when they are caught up in responsibilities of being married and being a mother. Being self-sacrificing for the sake of others is not noblem it is self abandonment. It is just as important to take a break, breathe, ask for help, seek isolation from your children and if things are overwhelming, seek therapy.</p>
+          
+          <div class="pdf-actions">
+            <button type="button" class="pdf-btn view-pdf-btn" 
+              data-pdf="./articles/Women's Mental Health.pdf" 
+              data-title="Women's Mental Health">
+              <svg class="pdf-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              View PDF
+            </button>
+
+            <a href="./articles/Women's Mental Health.pdf" download class="pdf-btn download-btn">
+              <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download
+            </a>
+          </div>
         </div>
       </article>
-      <article class="article rv article-card" data-tag="Women&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2024/01/cervical-cancer-screening-is-start-of.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Cervical-Cancer.jpg" alt="Cervical Cancer" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Women&#x27;
-  s Health</span>
-          <h3>Cervical Cancer: Screening is the Start of the Cure</h3>
-          <p>What is cancer of the cervix? The cervix is the lower part of the uterus (womb). The uterus has two parts;
-   the upper part called the body of the uterus, where a baby grows. The cervix, the lower part, connects the body of the uterus to the vagina (birth canal). Cervical cancer is therefore the cancer of the cervix (also called cervical cancer) begins in the cells lining the cervix.</p>
-          <a href="https://healthypathjournal.blogspot.com/2024/01/cervical-cancer-screening-is-start-of.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
+
         </div>
-      </article>
-      <article class="article rv article-card" data-tag="Mental Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/12/selfcare-recharge-now-or-regret-later.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Selfcare.jpg" alt="Selfcare" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Mental Health</span>
-          <h3>Selfcare: Recharge now or Regret later</h3>
-          <p>Selfcare is the practice of taking time to care for your physical, emotional, and #mental wellbeing. It&#x27;
-  s important to make selfcare a regular practice in order to improve overall health and #wellbeing. Here are some benefits of regularly taking time for yourself and how to make #selfcare a regular practice.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/12/selfcare-recharge-now-or-regret-later.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Men&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/11/prostate-cancer-screening-is-start-of.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Prostrate-Cancer-Screening.jpg" alt="Prostrate Cancer Screening" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Men&#x27;
-  s Health</span>
-          <h3>Prostrate Cancer: Screening is the Start of Cure</h3>
-          <p>What is prostrate cancer? The prostrate is a gland found only in males. The prostrate is just below the bladder and in front of the rectum. The size of the prostrate varies with age. In younger men, it is about the size of a walnut, but it can be much larger in older men. The tube that carries urine (urethra) runs through the center of the prostrate.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/11/prostate-cancer-screening-is-start-of.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Mental Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/08/workplace-wellness-cozy-fad-or-crazy.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Workplace-Wellness.jpg" alt="Workplace Wellness" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Mental Health</span>
-          <h3>Workplace Wellness: Cozy Fad or Crazy Fact?</h3>
-          <p>Workplace wellness is essential for maintaining good health and #wellbeing while at work. It&#x27;
-  s important to find ways to balance the demands of work with maintaining healthy habits. Here are some ways to maintain healthy habits while at work.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/08/workplace-wellness-cozy-fad-or-crazy.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Healthy Lifestyle">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/07/what-you-need-to-know-about-safety-and.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Weight-Loss.jpg" alt="Weight Loss" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Healthy Lifestyle</span>
-          <h3>Safety and Effectiveness of Different Weight Loss Surgeries</h3>
-          <p>While all surgeries have some amount of risk, there are many non-invasive options available for weightloss surgery. Weight loss surgery, also called bariatric surgery, is a type of surgery that helps people with obesity lower and manage their weight. Most weight loss surgeries are generally considered safe, however, there are risks and benefits for each type of surgery.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/07/what-you-need-to-know-about-safety-and.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Men&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/06/best-diets-for-men-at-any-age.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Men-s-Diet.jpg" alt="Men&#x27;
-  s Diet" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Men&#x27;
-  s Health</span>
-          <h3>Best Diets for Men at any Age</h3>
-          <p>There are so many diets out there, choosing one that’s effective, sustainable, and easy to follow can be challenging. For men, in particular, selecting a diet tailored to their specific needs can be difficult. In fact, the nutritional needs of men can vary quite a bit depending on factors like their age, fitness goals, and health concerns.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/06/best-diets-for-men-at-any-age.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Innovation">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/05/ai-and-machine-learning-in-clinical.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Artificial-Intelligence.jpg" alt="Artificial Intelligence" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Innovation</span>
-          <h3>AI and Machine Learning in Clinical Decision Making</h3>
-          <p>Artificial #intelligence (AI) and Machine learning (ML) are rapidly becoming powerful tools in the healthcare industry, particularly in the area of clinical decision making. These technologies have the potential to revolutionize the way healthcare providers make decisions about patient care, by providing them with more accurate and up-to-date information.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/05/ai-and-machine-learning-in-clinical.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Healthy Lifestyle">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/04/the-power-of-sleep-get-enough-or-sleep.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Sleep.jpg" alt="Quality Sleep" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Healthy Lifestyle</span>
-          <h3>The Power of Sleep: Get enough, or Sleep on the Job</h3>
-          <p>sleep is not a luxury;
-   it is an essential part of our daily routine and plays a crucial role in our overall health and wellbeing. With many workers having busy schedules, sleep is becoming an afterthought. Getting enough sleep is important for maintaining a healthy mind and body, and a lack of sleep can lead to a variety of health problems. One of the most important benefits of sleep is that it helps to repair and rejuvenate the body.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/04/the-power-of-sleep-get-enough-or-sleep.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Healthy Lifestyle">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/03/exercise-for-every-body-no-body-is-same.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Exercise.jpg" alt="Exercise" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Healthy Lifestyle</span>
-          <h3>Exercise for Every Body: No Body is the same</h3>
-          <p>Exercise is an important part of walking a healthypath and it&#x27;
-  s important to find the right type of physical activity that fits your body and interests. The key is to find something that you enjoy and that you can stick to over time. One popular form of #exercise is cardiovascular (Cardio) #exercise, which includes activities such as running, cycling, aerobics, dancing (Zumba) and swimming.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/03/exercise-for-every-body-no-body-is-same.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Women&#x27;
-  s Health">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/02/1.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Skincare-by-Diet.jpg" alt="Skincare by Good Diet" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Women&#x27;
-  s Health</span>
-          <h3>Beauty from the Inside Out: Healthy diet for Healthy skin and hair</h3>
-          <p>This is a popular phrase that highlights the importance of maintaining a healthy diet for achieving clear skin and healthy hair. What you eat plays a crucial role in the health and appearance of your skin and hair. A diet rich in nutrients, vitamins, and minerals is essential for achieving a healthy and radiant appearance. One of the most important things you can do for your skin is to eat a diet rich in antioxidants.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/02/1.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      <article class="article rv article-card" data-tag="Healthy Lifestyle">
-        <a class="im" href="https://healthypathjournal.blogspot.com/2023/01/healthy-habits-for-new-year-tips-for.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./Media/web/articles/Healthy-Habit.jpg" alt="Healthy Habits" loading="lazy"></a>
-        <div class="bd article-body">
-          <span class="tag category-tag">Healthy Lifestyle</span>
-          <h3>Healthy Habits for the New Year :Tips for Setting and Achieving Health and Wellness Goals in the New Year</h3>
-          <p>The start of a new year is the perfect time to set new goals and make positive changes in your life. When it comes to health and wellness , incorporating healthy habits into your daily routine can lead to significant improvements in your overall wellbeing . Here are some tips for setting and achieving health and wellness goals in the new year.</p>
-          <a href="https://healthypathjournal.blogspot.com/2023/01/healthy-habits-for-new-year-tips-for.html" target="_blank" rel="noopener noreferrer" class="link read-more">Read Full Source <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </article>
-      </div>
+
       <section class="sub subscribe-section rv">
         <i class="fas fa-envelope-open-text env" aria-hidden="true"></i>
         <div class="subscribe-content">
@@ -407,6 +672,32 @@
 </div>
 
 <script src="./assets/ghs.js"></script>
+<!-- PDF Modal (For both Desktop Popup / Mobile Inline) -->
+<div class="pdf-modal-overlay" id="pdfModal" aria-hidden="true">
+  <div class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-modal-header">
+      <h4 id="pdfModalTitle">PDF Preview</h4>
+      <button type="button" class="pdf-modal-close" id="pdfModalClose" aria-label="Close PDF preview">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="pdf-modal-body">
+      <iframe id="pdfModalFrame" src="" title="PDF Document"></iframe>
+    </div>
+    <div class="pdf-modal-footer">
+      <a id="pdfModalDownload" href="#" download class="pdf-btn download-btn">
+        <svg class="dl-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download PDF
+      </a>
+    </div>
+  </div>
+</div>
 </body>
 </html>
 
@@ -593,6 +884,180 @@
   aspect-ratio:16/10
 }
 }
+
+/* PDF Action buttons */
+.pdf-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--navy, #1e3148);
+  background: none;
+  border: none;
+  padding: 6px 0;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+/* Orange underline like your original style */
+.pdf-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--orange, #ec7d31);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.pdf-btn:hover,
+.pdf-btn:active,
+.pdf-btn:focus-visible {
+  color: var(--orange, #ec7d31);
+}
+
+.pdf-btn:hover::after,
+.pdf-btn:active::after {
+  transform: scaleX(1);
+}
+
+.pdf-btn svg {
+  transition: stroke 0.25s ease;
+  flex-shrink: 0;
+}
+
+.pdf-btn:hover svg,
+.pdf-btn:active svg {
+  stroke: var(--orange, #ec7d31);
+}
+
+/* --- Modal Overlay --- */
+.pdf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+
+.pdf-modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Desktop Modal Window */
+.pdf-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 960px;
+  height: 90vh;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+}
+
+.pdf-modal-overlay.active .pdf-modal {
+  transform: translateY(0) scale(1);
+}
+
+.pdf-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.pdf-modal-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--navy, #1e3148);
+}
+
+.pdf-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s, background 0.2s;
+}
+
+.pdf-modal-close:hover {
+  color: var(--orange, #ec7d31);
+  background: rgba(236, 125, 49, 0.1);
+}
+
+.pdf-modal-body {
+  flex: 1;
+  background: #525659;
+  position: relative;
+}
+
+.pdf-modal-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.pdf-modal-footer {
+  padding: 12px 24px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  background: #fafafa;
+}
+
+/* --- Mobile Only: Inline / Bottom Sheet Style --- */
+@media (max-width: 768px) {
+  .pdf-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .pdf-modal {
+    max-width: 100%;
+    height: 85vh;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+  }
+  .pdf-modal-overlay.active .pdf-modal {
+    transform: translateY(0);
+  }
+  .pdf-modal-header {
+    padding: 14px 18px;
+  }
+  .pdf-modal-footer {
+    padding: 12px 18px;
+  }
+}
+
 /* Subscribe band */
 .sub
 {margin-top:clamp(64px,9vw,120px);
