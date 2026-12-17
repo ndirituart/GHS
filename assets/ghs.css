@@ -11,6 +11,11 @@
     --sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     --sans-serif: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     --serif: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    *,
+    *::before,
+    *::after {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+}
 }
 *{
     box-sizing:border-box;
