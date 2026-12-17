@@ -8,8 +8,9 @@
     --paper:#f6f7f9;
     --line:color-mix(in srgb,var(--navy) 16%,#fff);
     --ease:cubic-bezier(.22,1,.36,1);
-    --sans:"Montserrat",system-ui,sans-serif;
-    --sans-serif:"Instrument Serif",Georgia,serif
+    --sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --sans-serif: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --serif: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 *{
     box-sizing:border-box;
