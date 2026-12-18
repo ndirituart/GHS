@@ -724,6 +724,14 @@
           {duration: 600, easing: 'cubic-bezier(.22,1,.36,1)'});  
        });
   }));
+
+  document.querySelectorAll('.view-pdf-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const pdfWindow = window.open(button.dataset.pdf, '_blank');
+      if (pdfWindow) pdfWindow.opener = null;
+      else window.location.assign(button.dataset.pdf);
+    });
+  });
 }
 </script>
 
@@ -819,12 +827,7 @@
 {margin:0;
   font-size:15px;
   opacity:.78;
-  display:-webkit-box;
- -webkit-line-clamp:6;
-  line-clamp:6;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-  flex:1
+  flex:none
 }
 .article .read-more
 {align-self:flex-start;
@@ -853,8 +856,6 @@
 }
 .article.feat p
 {font-size:17px;
- -webkit-line-clamp:4;
-  line-clamp:4;
   flex:none
 }
 .article.feat .tag
